@@ -1,0 +1,20 @@
+{
+ "sha": "72dd1de583541f52d71c33ea25d35f8a1ced3461",
+ "branch": "claude/project-thread-1b15rb",
+ "id": "50619135614-1",
+ "ok": true,
+ "result": "success",
+ "parts": 4,
+ "counts": [
+  "111/111",
+  "110/110",
+  "110/110",
+  "110/110"
+ ],
+ "failed": [],
+ "flaky": [
+  "⚠ family button on home: at the top, and it follows where the player is (make, invite, my family)  [t_family_door.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/50619179611",
+ "t": "2026-12-20T11:34:23.265Z"
+}
