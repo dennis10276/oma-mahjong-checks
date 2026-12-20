@@ -1,0 +1,20 @@
+{
+ "sha": "decb72245fccc47f7518fa692db25abf316584e9",
+ "branch": "claude/project-thread-1b15rb",
+ "id": "50614409481-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 4,
+ "counts": [
+  "111/111",
+  "110/110",
+  "109/110",
+  "110/110"
+ ],
+ "failed": [
+  "runner: a stray error from a request handler fails the running test, and the run still ends with its summary"
+ ],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/50614462792",
+ "t": "2026-12-20T10:45:03.358Z"
+}
