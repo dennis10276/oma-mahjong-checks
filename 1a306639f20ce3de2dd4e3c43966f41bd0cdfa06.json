@@ -1,0 +1,18 @@
+{
+ "sha": "1a306639f20ce3de2dd4e3c43966f41bd0cdfa06",
+ "branch": "claude/dash-sun-label",
+ "id": "50658071651-1",
+ "ok": true,
+ "result": "success",
+ "parts": 4,
+ "counts": [
+  "131/131",
+  "131/131",
+  "132/132",
+  "131/131"
+ ],
+ "failed": [],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/50658111584",
+ "t": "2026-12-20T17:48:01.679Z"
+}
