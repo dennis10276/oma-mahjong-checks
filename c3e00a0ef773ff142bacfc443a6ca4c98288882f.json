@@ -1,0 +1,18 @@
+{
+ "sha": "c3e00a0ef773ff142bacfc443a6ca4c98288882f",
+ "branch": "claude/restore-level",
+ "id": "50573887056-1",
+ "ok": true,
+ "result": "success",
+ "parts": 4,
+ "counts": [
+  "110/110",
+  "110/110",
+  "110/110",
+  "110/110"
+ ],
+ "failed": [],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/50576285647",
+ "t": "2026-12-20T03:40:12.400Z"
+}
