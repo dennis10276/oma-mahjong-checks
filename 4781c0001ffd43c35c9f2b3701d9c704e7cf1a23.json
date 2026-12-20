@@ -1,0 +1,20 @@
+{
+ "sha": "4781c0001ffd43c35c9f2b3701d9c704e7cf1a23",
+ "branch": "main",
+ "id": "50567794093-2",
+ "ok": true,
+ "result": "success",
+ "parts": 4,
+ "counts": [
+  "110/110",
+  "109/109",
+  "109/109",
+  "109/109"
+ ],
+ "failed": [],
+ "flaky": [
+  "⚠ lessons: every lesson can be finished by following only the hand, in Dutch and English, on a small and a large screen  [t_lessons.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/50568908433",
+ "t": "2026-12-20T02:17:16.833Z"
+}
