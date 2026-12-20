@@ -1,0 +1,28 @@
+{
+ "sha": "1e2f5721a2d051435fa7c41384520b44a4e88d11",
+ "branch": "claude/families-pass",
+ "id": "50649512026-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 4,
+ "counts": [
+  "129/131",
+  "127/131",
+  "129/131",
+  "130/131"
+ ],
+ "failed": [
+  "family switch: tapping a family chip shows that family at once (not the last one until the read comes back)",
+  "family pass: in the Android app it goes through Google Play, the server's answer shows, no website anywhere",
+  "click log: the ranking extras: family and 🌐 chips, scroll depth, tap or swipe, PERFECT, Speel, the week goal, the world switch, the news and where a heart came from",
+  "family grow: the panel says my seat number and the +2 places, with the new buttons; leaving as owner says who takes over",
+  "family pass: room for 24 with a lifetime big pass, a lifetime family, and the 2 more families of a lifetime pass",
+  "world: in a family the family list comes first; 🌐 shows everyone who said yes, family members keep heart and card there",
+  "emoji style: every set carries the emoji the game uses (run tools/emoji_fonts.py after adding one)",
+  "family pass: a tester (the test family) is told once about the free Familiepas+, on their own family or for their first",
+  "19 Dec: no text says \"1 dagen\", \"1 levels\", \"1 sterren\" ... (every text with a number, both languages)"
+ ],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/50649552386",
+ "t": "2026-12-20T16:27:55.398Z"
+}
