@@ -1,0 +1,18 @@
+{
+ "sha": "ea8fcebbe2b1a83db867640676066772ef879af9",
+ "branch": "wip/pc-efficiency",
+ "id": "50640458891-1",
+ "ok": true,
+ "result": "success",
+ "parts": 4,
+ "counts": [
+  "130/130",
+  "130/130",
+  "129/129",
+  "129/129"
+ ],
+ "failed": [],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/50640528062",
+ "t": "2026-12-20T15:04:27.619Z"
+}
