@@ -1,0 +1,20 @@
+{
+ "sha": "1f636fff75749ac32473bfaeba77fc748f2374e7",
+ "branch": "wip/dash-click-telemetry",
+ "id": "50623460160-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 4,
+ "counts": [
+  "112/112",
+  "111/112",
+  "112/112",
+  "111/111"
+ ],
+ "failed": [
+  "intro: the first ice film plays in a pop-up over the level, must be watched before the button works, and leaves the level as it was"
+ ],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/50623502384",
+ "t": "2026-12-20T12:19:10.565Z"
+}
