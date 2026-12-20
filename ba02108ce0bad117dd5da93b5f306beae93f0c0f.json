@@ -1,0 +1,23 @@
+{
+ "sha": "ba02108ce0bad117dd5da93b5f306beae93f0c0f",
+ "branch": "wip/engagement-fixes",
+ "id": "50574342816-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 4,
+ "counts": [
+  "109/110",
+  "109/109",
+  "106/109",
+  "109/109"
+ ],
+ "failed": [
+  "golden boards: every level and daily puzzle deals exactly as recorded (normal/360x740)",
+  "golden boards: every level and daily puzzle deals exactly as recorded (normal/768x1024)",
+  "golden boards: every level and daily puzzle deals exactly as recorded (normal/390x820)",
+  "auto-finish: at level 50+ the end plays itself once it cannot go wrong; not before level 50"
+ ],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/50576524620",
+ "t": "2026-12-20T03:43:04.035Z"
+}
