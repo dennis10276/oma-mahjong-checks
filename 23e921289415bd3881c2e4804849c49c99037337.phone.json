@@ -1,0 +1,19 @@
+{
+ "sha": "23e921289415bd3881c2e4804849c49c99037337",
+ "branch": "claude/project-thread-1b15rb",
+ "id": "50555789002-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 3,
+ "counts": [
+  "api29: ok",
+  "api35: ok",
+  "api36: 1 failed"
+ ],
+ "failed": [
+  "INVITE FAIL api36: reminder: not shown while the game is on screen (waited 200 s)"
+ ],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/50556035948",
+ "t": "2026-12-20T00:03:44.273Z"
+}
