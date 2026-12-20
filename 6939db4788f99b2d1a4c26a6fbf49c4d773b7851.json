@@ -1,0 +1,18 @@
+{
+ "sha": "6939db4788f99b2d1a4c26a6fbf49c4d773b7851",
+ "branch": "claude/no-figure-buttons",
+ "id": "50613467396-1",
+ "ok": true,
+ "result": "success",
+ "parts": 4,
+ "counts": [
+  "110/110",
+  "110/110",
+  "111/111",
+  "111/111"
+ ],
+ "failed": [],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/50614475425",
+ "t": "2026-12-20T10:45:19.944Z"
+}
