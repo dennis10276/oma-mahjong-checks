@@ -1,0 +1,20 @@
+{
+ "sha": "57f2fb45cb911fe6cd675aa3a4d860ce50c73438",
+ "branch": "wip/actions-storage",
+ "id": "50744028697-1",
+ "ok": true,
+ "result": "success",
+ "parts": 4,
+ "counts": [
+  "131/131",
+  "131/131",
+  "132/132",
+  "131/131"
+ ],
+ "failed": [],
+ "flaky": [
+  "⚠ family ranking: the swipe is smooth (other page ready ahead, kept on arrival, a flick is enough, height glides)  [t_family_ranking.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/50744077882",
+ "t": "2026-12-21T06:42:21.011Z"
+}
