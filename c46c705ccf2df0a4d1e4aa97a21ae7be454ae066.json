@@ -1,0 +1,20 @@
+{
+ "sha": "c46c705ccf2df0a4d1e4aa97a21ae7be454ae066",
+ "branch": "wip/engagement-fixes",
+ "id": "50901375429-1",
+ "ok": true,
+ "result": "success",
+ "parts": 4,
+ "counts": [
+  "110/110",
+  "110/110",
+  "110/110",
+  "110/110"
+ ],
+ "failed": [],
+ "flaky": [
+  "⚠ family button on home: at the top, and it follows where the player is (make, invite, my family)  [t_family_door.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/50901472366",
+ "t": "2026-12-21T21:28:21.386Z"
+}
