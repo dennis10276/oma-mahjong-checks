@@ -1,0 +1,22 @@
+{
+ "sha": "bff846efec1933ea22c8db8735e72f1ea956fdae",
+ "branch": "wip/level-400-hotfix",
+ "id": "50879990497-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 4,
+ "counts": [
+  "131/132",
+  "130/131",
+  "130/131",
+  "132/132"
+ ],
+ "failed": [
+  "figure news: a piece that is close is named on the win screen, on the route that was played, only within 3 levels",
+  "figure news: a player from before it gets ONE pop-up for everything on home; \"Niet nu\" changes nothing; the wardrobe shows what is next",
+  "golden boards: every level and daily puzzle deals exactly as recorded (normal/390x820)"
+ ],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/50880152890",
+ "t": "2026-12-21T19:33:31.164Z"
+}
