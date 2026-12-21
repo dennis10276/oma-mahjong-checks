@@ -1,0 +1,18 @@
+{
+ "sha": "5b33e557f2056e1fecaa742c42167dd1425b9f2b",
+ "branch": "claude/mollie-return",
+ "id": "50901494645-1",
+ "ok": true,
+ "result": "success",
+ "parts": 4,
+ "counts": [
+  "133/133",
+  "133/133",
+  "132/132",
+  "132/132"
+ ],
+ "failed": [],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/50901652229",
+ "t": "2026-12-21T21:28:57.944Z"
+}
