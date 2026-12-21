@@ -1,0 +1,18 @@
+{
+ "sha": "42fd4279e207d33bc4280aba5efab01e477d11df",
+ "branch": "wip/autofinish-hotfix",
+ "id": "50926409418-1",
+ "ok": true,
+ "result": "success",
+ "parts": 4,
+ "counts": [
+  "134/134",
+  "133/133",
+  "133/133",
+  "133/133"
+ ],
+ "failed": [],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/50926529909",
+ "t": "2026-12-21T23:43:22.237Z"
+}
