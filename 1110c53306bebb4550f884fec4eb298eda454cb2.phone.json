@@ -1,0 +1,17 @@
+{
+ "sha": "1110c53306bebb4550f884fec4eb298eda454cb2",
+ "branch": "claude/daily-time",
+ "id": "50893419804-1",
+ "ok": true,
+ "result": "success",
+ "parts": 3,
+ "counts": [
+  "api29: ok",
+  "api35: ok",
+  "api36: ok"
+ ],
+ "failed": [],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/50893755753",
+ "t": "2026-12-21T20:47:45.558Z"
+}
