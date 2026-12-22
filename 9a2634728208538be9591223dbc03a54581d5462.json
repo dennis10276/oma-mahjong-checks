@@ -1,0 +1,21 @@
+{
+ "sha": "9a2634728208538be9591223dbc03a54581d5462",
+ "branch": "next",
+ "id": "51101806010-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 4,
+ "counts": [
+  "158/158",
+  "158/158",
+  "157/159",
+  "159/159"
+ ],
+ "failed": [
+  "emoji style: every set carries the emoji the game uses (run tools/emoji_fonts.py after adding one)",
+  "intro: no www script calls Array.prototype.at (older Android WebViews lack it)"
+ ],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/51101886075",
+ "t": "2026-12-22T16:03:02.949Z"
+}
