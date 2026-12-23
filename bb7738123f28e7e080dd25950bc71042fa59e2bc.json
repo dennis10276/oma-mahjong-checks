@@ -1,0 +1,27 @@
+{
+ "sha": "bb7738123f28e7e080dd25950bc71042fa59e2bc",
+ "branch": "next",
+ "id": "51219518303-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 4,
+ "counts": [
+  "175/176",
+  "173/176",
+  "175/176",
+  "174/175"
+ ],
+ "failed": [
+  "text gap: words keep the same distance from every button, the pop-ups (2), nl",
+  "home tall phones: no big gap at the bottom, tiles grow, nothing cut off",
+  "text gap: words keep the same distance from every button, the pop-ups (1), en",
+  "win size: the win pop-up keeps the size it opened with when the family's fresh standings come in",
+  "text gap: words keep the same distance from every button, the pop-ups (1), nl",
+  "text gap: words keep the same distance from every button, the pop-ups (2), en"
+ ],
+ "flaky": [
+  "⚠ challenge: someone in the app gets it as a message in the game: asked, once more another day when not now, played from there; nobody in the app = straight to the link  [t_challenge.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/51219594253",
+ "t": "2026-12-23T01:49:14.211Z"
+}
