@@ -1,0 +1,20 @@
+{
+ "sha": "ee4e5104878b30d0b586be9156deb1c825bfc83a",
+ "branch": "next",
+ "id": "51246490481-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 4,
+ "counts": [
+  "181/181",
+  "179/180",
+  "180/180",
+  "180/180"
+ ],
+ "failed": [
+  "live dashboard: no emoji in its own texts, only the picture a player chose"
+ ],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/51246541441",
+ "t": "2026-12-23T04:36:45.822Z"
+}
