@@ -1,0 +1,21 @@
+{
+ "sha": "01cfb186564d4b77e6a28748728b281be35ae2d1",
+ "branch": "next",
+ "id": "51222261110-1",
+ "ok": true,
+ "result": "success",
+ "parts": 4,
+ "counts": [
+  "176/176",
+  "176/176",
+  "176/176",
+  "175/175"
+ ],
+ "failed": [],
+ "flaky": [
+  "⚠ rows: nothing drops to the next line, 320 to 430 wide, the screens, en  [t_rows.js]",
+  "⚠ family pass: paid and the server never answers: the player is told, and the next try by itself brings the pass  [t_pass.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/51222320795",
+ "t": "2026-12-23T02:03:58.045Z"
+}
