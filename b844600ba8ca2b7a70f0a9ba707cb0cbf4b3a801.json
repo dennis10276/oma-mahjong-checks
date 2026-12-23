@@ -1,0 +1,22 @@
+{
+ "sha": "b844600ba8ca2b7a70f0a9ba707cb0cbf4b3a801",
+ "branch": "next",
+ "id": "51244093794-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 4,
+ "counts": [
+  "180/180",
+  "180/180",
+  "179/180",
+  "180/180"
+ ],
+ "failed": [
+  "tryout: only the owner sees the switch on the dashboard"
+ ],
+ "flaky": [
+  "⚠ challenge: someone in the app gets it as a message in the game: asked, once more another day when not now, played from there; nobody in the app = straight to the link  [t_challenge.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/51244145783",
+ "t": "2026-12-23T04:20:16.352Z"
+}
