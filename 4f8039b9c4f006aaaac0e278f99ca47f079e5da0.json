@@ -1,0 +1,20 @@
+{
+ "sha": "4f8039b9c4f006aaaac0e278f99ca47f079e5da0",
+ "branch": "next",
+ "id": "51249285774-1",
+ "ok": true,
+ "result": "success",
+ "parts": 4,
+ "counts": [
+  "181/181",
+  "180/180",
+  "180/180",
+  "180/180"
+ ],
+ "failed": [],
+ "flaky": [
+  "⚠ dashboard: video controls seek instantly, preserve paused state and scale playback speed  [t_dash_watch.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/51249337917",
+ "t": "2026-12-23T04:54:36.652Z"
+}
