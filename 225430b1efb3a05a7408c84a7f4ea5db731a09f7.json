@@ -1,0 +1,21 @@
+{
+ "sha": "225430b1efb3a05a7408c84a7f4ea5db731a09f7",
+ "branch": "wip/iphone-steps",
+ "id": "51553690931-1",
+ "ok": true,
+ "result": "success",
+ "parts": 4,
+ "counts": [
+  "189/189",
+  "188/188",
+  "188/188",
+  "189/189"
+ ],
+ "failed": [],
+ "flaky": [
+  "⚠ onboarding: the menu and the ranking after level 1 also ask for the name first  [t_onboarding.js]",
+  "⚠ must move: an iPhone player in Safari gets the home-screen steps without \"Later\", the new icon opens with the whole game, and Safari then says where the game is  [t_must_move.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/51553778154",
+ "t": "2026-12-24T09:29:06.585Z"
+}
