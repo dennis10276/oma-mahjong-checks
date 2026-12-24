@@ -1,0 +1,17 @@
+{
+ "sha": "225430b1efb3a05a7408c84a7f4ea5db731a09f7",
+ "branch": "wip/iphone-steps",
+ "id": "51553730897-1",
+ "ok": true,
+ "result": "success",
+ "parts": 3,
+ "counts": [
+  "api29: ok",
+  "api35: ok",
+  "api36: ok"
+ ],
+ "failed": [],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/51553978981",
+ "t": "2026-12-24T09:28:11.201Z"
+}
