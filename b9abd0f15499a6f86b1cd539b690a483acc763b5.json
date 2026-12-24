@@ -1,0 +1,20 @@
+{
+ "sha": "b9abd0f15499a6f86b1cd539b690a483acc763b5",
+ "branch": "next",
+ "id": "51472769655-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 4,
+ "counts": [
+  "186/187",
+  "188/188",
+  "187/187",
+  "187/187"
+ ],
+ "failed": [
+  "live dashboard: a visitor sees only the sign-in; the admin sees every panel"
+ ],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/51472831054",
+ "t": "2026-12-24T00:38:05.445Z"
+}
