@@ -1,0 +1,20 @@
+{
+ "sha": "ab3fa9e6796964540b829ab05003616fe32ca17f",
+ "branch": "next",
+ "id": "51700369905-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 4,
+ "counts": [
+  "206/206",
+  "205/206",
+  "206/206",
+  "206/206"
+ ],
+ "failed": [
+  "daily spot: the family's times stand under the month from its first frame, whole rows above Speel; a fresh time only fills the box"
+ ],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/51700440955",
+ "t": "2026-12-25T01:31:34.747Z"
+}
