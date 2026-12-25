@@ -1,0 +1,21 @@
+{
+ "sha": "cd8c3323da563606171bf42cf29f92a880e812d0",
+ "branch": "next",
+ "id": "51792830466-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 4,
+ "counts": [
+  "216/217",
+  "217/217",
+  "215/216",
+  "217/217"
+ ],
+ "failed": [
+  "button stack: a button under a button stands --stack apart in every pop-up, the loss pop-up with extra ways out as the plain one",
+  "back to sunny: never asked to the steep route: not asked at the second loss"
+ ],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/51792929454",
+ "t": "2026-12-25T13:48:37.720Z"
+}
