@@ -1,0 +1,35 @@
+{
+ "sha": "7523a65dfe0411cd6ba430f7cf99045a9ea60944",
+ "branch": "next",
+ "id": "51825827051-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 4,
+ "counts": [
+  "216/219",
+  "214/219",
+  "216/219",
+  "216/219"
+ ],
+ "failed": [
+  "popups: every pop-up fits without scrolling, 392x730 nl",
+  "popups: every pop-up fits without scrolling, 360x640 nl",
+  "popups: every pop-up fits without scrolling, 375x560 en",
+  "popups: every pop-up fits without scrolling, 392x785 en",
+  "popups: every pop-up fits without scrolling, 390x664 en",
+  "popups: every pop-up fits without scrolling, 375x560 nl",
+  "popups: every pop-up fits without scrolling, 320x568 en",
+  "rank scroll: after a page swipe a redraw still waits; a new list frees the finger; the tap that stops a run on the card presses nothing; no dead stretch at an end; never at rest on the \"···\"; a page that scrolls itself keeps the card for itself",
+  "popups: every pop-up fits without scrolling, 392x785 nl",
+  "popups: every pop-up fits without scrolling, 390x664 nl",
+  "rank scroll: a finger on the gold card moves the list too (drag and flick); a tap on the card and a sideways swipe on it still work",
+  "popups: every pop-up fits without scrolling, 392x730 en",
+  "popups: every pop-up fits without scrolling, 360x640 en",
+  "popups: every pop-up fits without scrolling, 320x568 nl"
+ ],
+ "flaky": [
+  "⚠ family ranking: the swipe is smooth (other page ready ahead, kept on arrival, a flick is enough, height glides)  [t_family_ranking.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/51826000057",
+ "t": "2026-12-25T18:19:04.930Z"
+}
