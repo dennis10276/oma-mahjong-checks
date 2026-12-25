@@ -1,0 +1,20 @@
+{
+ "sha": "fffd843bc12efb6d5e331e95157a53bee4f0b704",
+ "branch": "next",
+ "id": "51706396383-1",
+ "ok": true,
+ "result": "success",
+ "parts": 4,
+ "counts": [
+  "206/206",
+  "206/206",
+  "206/206",
+  "206/206"
+ ],
+ "failed": [],
+ "flaky": [
+  "⚠ rank scroll: a finger on the gold card moves the list too (drag and flick); a tap on the card and a sideways swipe on it still work  [t_rank_scroll.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/51706439414",
+ "t": "2026-12-25T02:26:37.422Z"
+}
