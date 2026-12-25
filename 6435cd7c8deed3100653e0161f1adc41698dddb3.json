@@ -1,0 +1,24 @@
+{
+ "sha": "6435cd7c8deed3100653e0161f1adc41698dddb3",
+ "branch": "wip/uitdagen",
+ "id": "51764651752-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 4,
+ "counts": [
+  "211/211",
+  "209/210",
+  "209/211",
+  "209/211"
+ ],
+ "failed": [
+  "back to sunny: never asked to the steep route: not asked at the second loss",
+  "must update: no pop-up opens unseen behind it, and earned pieces wait until they can be seen",
+  "B fx: passing a family member shows one heart line; the family box replaces the ranking link",
+  "button stack: a button under a button stands --stack apart in every pop-up, the loss pop-up with extra ways out as the plain one",
+  "19 Dec: no text says \"1 dagen\", \"1 levels\", \"1 sterren\" ... (every text with a number, both languages)"
+ ],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/51764743125",
+ "t": "2026-12-25T09:56:39.671Z"
+}
