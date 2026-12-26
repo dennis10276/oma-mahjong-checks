@@ -1,0 +1,20 @@
+{
+ "sha": "64ef4241a3608d0a0ab6d2c9775b9f5afca72264",
+ "branch": "wip/android-whole-screen",
+ "id": "51980950656-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 3,
+ "counts": [
+  "api29: ok",
+  "api35: 1 failed",
+  "api36: 1 failed"
+ ],
+ "failed": [
+  "INVITE FAIL api35: three buttons: after the note the home screen has its buttons back (waited 15 s)",
+  "INVITE FAIL api36: three buttons: after the note the home screen has its buttons back (waited 15 s)"
+ ],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/51981135795",
+ "t": "2026-12-26T17:27:47.190Z"
+}
