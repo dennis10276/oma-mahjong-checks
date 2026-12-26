@@ -1,0 +1,20 @@
+{
+ "sha": "452e0a4c4bfab00b3035fb32ca7162c198f29ac3",
+ "branch": "wip/android-whole-screen",
+ "id": "51954053482-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 3,
+ "counts": [
+  "api29: ok",
+  "api35: 1 failed",
+  "api36: 1 failed"
+ ],
+ "failed": [
+  "INVITE FAIL api35: whole screen: the clock is back outside a level (waited 20 s)",
+  "INVITE FAIL api36: whole screen: the clock is back outside a level (waited 20 s)"
+ ],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/51954197981",
+ "t": "2026-12-26T13:36:18.995Z"
+}
