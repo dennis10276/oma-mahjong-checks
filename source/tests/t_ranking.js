@@ -1,0 +1,52 @@
+/* Rankings: real family players and climbing past others. */
+'use strict';
+const LVLPTS = Object.fromEntries(Array.from({ length: 13 }, (_, i) => [i + 1, 1100 + (i + 1) * 20]));
+const STATE = { level: 14, name: 'Daan', pid: 'test-bots', since: '2026-10-05', wk: { id: '2026-10-05', pts: 9000 }, lvlPts: LVLPTS, lvlHist: { '2026-10-05': 1, '2026-10-06': 6 } };
+
+module.exports = [
+  {
+    name: 'ranking: OmajongTEST is hidden from fresh and cached family lists',
+    async run(t, { FakeDB }) {
+      const family = { id: 'greta', name: 'Greta', avatar: '😊', points: 1000, level: 29 };
+      const hidden = { id: 'pmuxw2uqkzcnbgx', name: 'Renamed test account', avatar: '🚀', points: 99999, level: 100 };
+      const named = { id: 'other-test-account', name: 'omajongTest', avatar: '🚀', points: 99999, level: 100 };
+      const p = await t.phone({ state: STATE, db: new FakeDB({ scores: Object.fromEntries([family, hidden, named].map(e => [e.id, e])) }) });
+      const check = async source => {
+        for (const mode of ['all', 'week']) {
+          const ids = await p.evaluate(mode => __mj.ranking(undefined, mode).map(e => e.id), mode);
+          t.ok(ids.includes(family.id), `${source} ${mode}: Greta remains visible`);
+          t.ok(!ids.includes(hidden.id) && !ids.includes(named.id), `${source} ${mode}: test account excluded by ID and name`);
+        }
+      };
+      await check('fresh');
+      await p.evaluate(entries => localStorage.setItem(LB_CACHE, JSON.stringify(entries)), [family, hidden, named]);
+      await check('cached');
+    },
+  },
+  {
+    name: 'ranking: only real players, ordered by level and weekly points',
+    async run(t, { FakeDB }) {
+      const p = await t.phone({ state: STATE, db: new FakeDB({ scores: { pz1: { name: 'OmaFenny', avatar: '👵', frame: 'none', points: 10430, level: 10, wk: '2026-10-05', wkPts: 10430, t: 1 } } }) });
+      const all = await p.evaluate(() => __mj.ranking(undefined, 'all').map(e => ({ n: e.name, lv: e.level, pts: e.points, bot: !!e.bot, me: !!e.me })));
+      const week = await p.evaluate(() => __mj.ranking(undefined, 'week').map(e => ({ n: e.name, pts: e.points, me: !!e.me })));
+      t.ok(all.every((e, i) => i === 0 || all[i - 1].lv >= e.lv), 'all-time list is ordered by level', all.map(e => e.lv));
+      t.ok(week.every((e, i) => i === 0 || week[i - 1].pts >= e.pts), 'week list is ordered by points');
+      t.eq(all.filter(e => e.bot).length, 0, 'no generated players');
+      t.eq(all.length, 2, 'only self and real family');
+      t.ok(all.some(e => e.n === 'OmaFenny') && week.some(e => e.n === 'OmaFenny'), 'family is in both lists');
+    },
+  },
+  {
+    name: 'ranking: climbing past players after a level',
+    async run(t, { sleep }) {
+      const lb = [{ id: 'pz1', name: 'Daan', avatar: '😊', frame: 'rainbow', points: 1450, level: 8, wk: '2026-10-05', wkPts: 1450 }];
+      const p = await t.phone({ state: { level: 9, name: 'Oma', pid: 'test-x9' }, lb });
+      await p.evaluate(() => __mj.showClimb(7, 9, () => {}, 'all')); await sleep(3500);
+      const msg = await p.evaluate(() => document.querySelector('#climbMsg').innerText);
+      t.ok(/→/.test(msg) && /voorbij/.test(msg), 'climb message', msg);
+      t.ok(/Nog \d+ level/.test(msg) || /bovenaan/.test(msg), 'next target shown', msg);
+      await p.evaluate(() => document.querySelector('#clOk').click());
+      t.ok(await p.evaluate(() => document.querySelector('#modal').classList.contains('hidden')), 'Verder closes it');
+    },
+  },
+];

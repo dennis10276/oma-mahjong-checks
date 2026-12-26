@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Oma's Mahjong · Volgen</title>
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="look.css?v=8c98d5c53617">
+<link rel="stylesheet" href="dash.css?v=3272722bb151">
+<link rel="stylesheet" href="layout.css?v=90a4a3db194f">
+</head>
+<body>
+<main>
+  <div class="dashboard-main">
+    <div class="crumb">live<span> / per speler</span><a class="btn" href="live/">Alle spelers</a><span id="authBox"></span></div>
+    <div class="top">
+      <div class="who">
+        <span class="avatar" id="av">🙂</span>
+        <div style="min-width:0">
+          <div class="name-row">
+            <h1 id="name">Laden…</h1>
+            <span class="live" id="live"><span class="dot"></span><span id="liveTxt">verbinden…</span></span>
+          </div>
+          <div class="sub" id="meta">&nbsp;</div>
+        </div>
+      </div>
+      <div class="top-controls">
+        <select id="who" aria-label="Kies speler"></select>
+        <button class="btn on-play" id="layoutEdit" aria-expanded="false" aria-controls="layoutEditor">Indeling aanpassen</button>
+        <button class="btn" id="notify" hidden>Meldingen aan</button>
+      </div>
+    </div>
+
+    <nav class="tabs" id="tabs" aria-label="Onderdelen">
+      <button type="button" class="chip" data-tab="play">Spelen</button>
+      <button type="button" class="chip" data-tab="settings">Instellingen</button>
+      <button type="button" class="chip" data-tab="films">Video's</button>
+      <button type="button" class="chip" data-tab="admin">Beheer<span class="ca-badge" id="cnt-admin" hidden></span></button>
+    </nav>
+    <div id="notice"></div>
+
+    <!-- Instellingen: of the chosen player -->
+    <div class="pane on-settings">
+      <section class="card wide" id="cfgBox" hidden></section>
+      <section class="card wide" id="tryoutBox" hidden></section>
+    </div>
+    <!-- Video's: the owner's wins as films, to send to a player -->
+    <section class="card wide on-films" id="lostBox"><div id="lostPick"></div><div id="lostFilm"></div></section>
+    <section class="card wide on-films" id="filmsBox"></section>
+
+    <!-- Beheer: about all players -->
+    <div class="pane on-admin">
+      <section class="card wide" id="levelLockBox" hidden></section>
+      <section class="card wide circles-admin" id="circlesAdmin" hidden></section>
+    </div>
+
+    <!-- Spelen -->
+    <datalist id="msgIdeas"><option value="Goed bezig! 💪"><option value="Wat knap! 🌟"><option value="Ik denk aan je 😘"><option value="Wie haalt het volgende level eerst? 😉"><option value="Even doorzetten, je kan het! 🍀"></datalist>
+
+    <div class="on-play" id="kpis">
+      <div id="progress"></div>
+      <details id="kpiAll"><summary class="btn">Alle totalen</summary><div class="grid kpis" id="kpiGrid"></div></details>
+    </div>
+
+    <div class="play-analysis on-play">
+      <section class="card game-watch" aria-labelledby="watchTitle">
+        <h2 id="watchTitle">Meekijken</h2>
+        <div class="watch-name" id="watchName">Kies een speler</div>
+        <div class="watch-status" id="watchStatus">Buffer opbouwen…</div>
+        <div class="watch-controls" id="watchControls" hidden>
+          <button class="btn" id="watchPause">Pauze</button>
+          <button class="btn" id="watchBack">−30 s</button>
+          <button class="btn" id="watchForward">+30 s</button>
+          <button class="btn" id="watchRestart">Opnieuw</button>
+          <label>Snelheid <select id="watchSpeed" aria-label="Afspeelsnelheid"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+          <button class="btn" id="watchLive">Terug naar live</button>
+        </div>
+        <div class="watch-transport" id="watchTransport" hidden>
+          <input type="range" id="watchSeek" aria-label="Positie in opname" min="0" max="0" step="100" value="0" disabled>
+          <div class="watch-time"><output id="watchPosition" for="watchSeek">0:00</output><span id="watchDuration">0:00</span></div>
+        </div>
+        <button class="btn" id="watchReset" hidden>Ga naar 1 min vertraging</button>
+        <div class="watch-empty" id="watchEmpty">Het spelbeeld verschijnt hier zodra er een opname beschikbaar is.</div>
+        <div class="watch-screen" id="watchScreen" hidden>
+          <svg class="watch-board" id="watchBoard" role="img" aria-label="Opgenomen spelscherm"></svg>
+        </div>
+        <div class="watch-stats" id="watchStats"></div>
+        <p class="watch-note"><span id="watchTiming">Live: 1 minuut vertraagd, met de oorspronkelijke timing van elke zet.</span> Bij late gegevens pauzeert de uitzending zonder zetten over te slaan. Klik op een poging bij Alle levels om een opname terug te kijken. Menu’s en niet-opgenomen effecten ontbreken.</p>
+      </section>
+
+      <section class="card levels-card" aria-labelledby="levelsTitle">
+        <div class="levels-head">
+          <h2 id="levelsTitle">Alle levels <span class="pill-count" id="levelsCount"></span></h2>
+          <div class="levels-tools">
+            <div class="chip-row" id="levelFilters" role="group" aria-label="Filter levels">
+              <button type="button" class="chip on" data-lv-filter="all">Alles</button>
+              <button type="button" class="chip" data-lv-filter="sun">Zonnig</button>
+              <button type="button" class="chip" data-lv-filter="stuck">Vastgelopen</button>
+              <button type="button" class="chip" data-lv-filter="help">Met hulp</button>
+            </div>
+            <input type="search" id="levelSearch" placeholder="Zoek level…" aria-label="Zoek level">
+            <button type="button" class="btn" id="levelsExpand">Volledige hoogte</button>
+          </div>
+        </div>
+        <div class="tbl-wrap" id="tbl"></div>
+      </section>
+
+      <section class="card feed-card" aria-labelledby="feedTitle">
+        <div class="feed-head">
+          <h2 id="feedTitle">Live verloop <span class="pill-count" id="feedCount"></span></h2>
+          <div class="chip-row" id="feedFilters" role="group" aria-label="Filter live verloop">
+            <button type="button" class="chip on" data-feed-filter="all">Alles</button>
+            <button type="button" class="chip" data-feed-filter="levels">Levels</button>
+            <button type="button" class="chip" data-feed-filter="help">Hulp &amp; winkel</button>
+            <button type="button" class="chip" data-feed-filter="msg">Berichten</button>
+          </div>
+        </div>
+        <ul class="feed" id="feed"></ul>
+      </section>
+
+      <section class="card shop-card" aria-labelledby="shopTitle"><h2 id="shopTitle">Munten en winkel</h2><div id="shopStats"></div></section>
+    </div>
+  </div>
+
+  <aside class="dashboard-side on-play" aria-label="Ranglijst en hartjes">
+    <section class="card wide" aria-labelledby="rankingTitle">
+      <div class="ranking-head"><h2 id="rankingTitle">Ranglijst</h2><small>Op level · gelijk = zelfde plek</small></div>
+      <div class="ranking-list" id="ranking"><div class="empty">Nog geen spelers</div></div>
+    </section>
+    <div class="heart-stack" id="heartStack"><div id="heartTop"></div><section id="alerts" aria-label="Wie zit vast"></section></div>
+  </aside>
+
+  <p class="foot on-play">Gegevens komen live uit het spel. ✓ = gehaald, ✗ = vastgelopen (4 vakjes vol), ↻ = opnieuw begonnen, « = stenen teruggelegd met Terug, ▾ = makkelijker gemaakt na 3× niet gelukt, zon = Zonnige route.<br>Bij Hulp gebruikt: ✓ = later opnieuw ★★★ zonder hulp, ★ = de winst met hulp blijft staan, ✗ = met hulp niet gehaald.</p>
+</main>
+<div id="tip"></div>
+<!-- the game's rules: grandma's id, the database, message format, difficulty steps (shared with the app) -->
+<script src="../play/js/rules.js"></script>
+<script src="../play/layouts.js"></script>
+<script src="sun-level.js?v=d9776ca13610"></script>
+<script src="progress.js?v=cdbf4dc70b01"></script>
+<script src="auth.js?v=80d2255ab2c6"></script>
+<script src="../play/tiles.js"></script>
+<script src="../play/js/features/shop/catalog.js"></script>
+<script src="shop-stats.js?v=43fc53725d5b"></script>
+<script src="replay-state.js?v=a456717fb528"></script>
+<script src="playback.js?v=be7a4b9233a7"></script>
+<script src="watch.js?v=56fac5de393d"></script>
+<script src="plays-cache.js?v=af0f9fece527"></script>
+<script src="remove-player.js?v=cca56943f486"></script>
+<script src="player-changes.js?v=5c38a2ec6b36"></script>
+<script src="../play/js/features/circles/circles.js"></script>
+<script src="circles-admin.js?v=ea64c2a3ac27"></script>
+<script src="level-lock.js?v=864375f42daa"></script>
+<script src="../play/js/features/tryout/boards.js"></script>
+<script src="tryout.js?v=963b8154a5f0"></script>
+<script src="films.js?v=df4ee2a6fe44"></script>
+<script src="dash.js?v=f7e86e9ddc6b"></script>
+<div id="layoutToast" class="layout-toast" hidden role="status" aria-live="polite"></div>
+<script src="layout.js?v=9c4ef61ab05c"></script>
+</body>
+</html>

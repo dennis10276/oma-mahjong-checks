@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b4d3c">
+<title>Oma's Mahjong</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Oma's Mahjong">
+<link rel="stylesheet" href="style.css" id="css">
+<script>
+  // if anything fails to load, say so instead of showing a dead screen
+  window.addEventListener('error', function (e) {
+    // only for loading problems (a missing or broken file), not for hiccups once the game runs
+    // (a picture that does not load once the game runs only leaves a gap: no bar for that)
+    if (window.__mjReady && !(e.target && e.target !== window && (e.target.src || e.target.href) && e.target.tagName !== 'IMG')) { if (window.console) console.warn(e.message); return; }
+    var d = document.getElementById('loadErr');
+    if (!d) { d = document.createElement('div'); d.id = 'loadErr'; d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:999;background:#fff3c4;color:#3b2a14;border-radius:14px;padding:12px 14px;font:700 16px sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35)'; (document.body || document.documentElement).appendChild(d); }
+    // in the game's language (js/lang.js, which may be the very file that did not load): the save's, Dutch for an old save
+    // without one, and for a new player the same rule as startLang
+    var nl, st = null, site = '';
+    try { st = JSON.parse(localStorage.getItem('omamj.v1')); site = localStorage.getItem('lang') || ''; } catch (x) { }
+    if (st) nl = st.lang !== 'en';
+    else nl = /^(nl|en)$/.test(site) ? site === 'nl' : /(^|,)nl\b/i.test((navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).join(','));
+    d.textContent = (nl ? 'Er ging iets mis bij het laden. Herlaad de pagina (vernieuwen). [' : 'Something went wrong while loading. Please reload the page. [') + (e.message || (nl ? 'bestand' : 'file')) + ']';
+  }, true);
+</script>
+</head>
+<body>
+<div id="bg"></div>
+<div id="app">
+
+  <!-- HOME -->
+  <section id="home" class="screen active">
+    <div class="home-top">
+      <div class="chip big-chip" id="homeCoins">🪙 0</div>
+      <button class="chip task-chip" id="btnTasks">📋 <span id="taskDots">○○○</span></button>
+      <button class="icon-btn" id="btnSettings" aria-label="Instellingen" data-t-label="settings">⚙️</button>
+    </div>
+    <div id="homeFamily" hidden>
+      <button class="fam-bar" id="btnHomeFamily"><span class="fb-ico" id="homeFamilyIcon" aria-hidden="true">🌻</span><span class="fb-text"><b id="homeFamilyTitle" class="fit-row"></b><small id="homeFamilyCount" class="fit-row"></small></span><span class="fb-go" aria-hidden="true">›</span></button>
+      <button class="fam-bar fam-invite" id="btnHomeInvite" hidden><span aria-hidden="true">📨</span><b id="homeInviteLabel"></b></button>
+    </div>
+    <div class="logo">
+      <div class="logo-tiles">
+        <div class="lt t1"></div><div class="lt t2"></div><div class="lt t3"></div>
+      </div>
+      <h1>Oma's Mahjong</h1>
+      <p class="greet" id="greet">Goedemorgen!</p>
+      <div class="tip-box home-tip" id="homeTip" hidden></div>
+    </div>
+    <button class="mid-btn chal-wait" id="btnChalWait" hidden><span aria-hidden="true">🎯</span><span class="cw-text"><b id="chalWaitWho"></b><small id="chalWaitWhat"></small></span></button><!-- circles/challenge_wait.js -->
+    <div class="home-buttons">
+      <div class="play-row">
+        <button class="big-btn play want" id="btnPlay">
+          <span class="bb-icon">▶</span>
+          <span class="bb-text"><b data-t="play">Spelen</b><small id="playLabel">Level 1</small></span>
+        </button>
+        <button class="route-btn sun" id="btnRoute">
+          <span class="rt-icon" id="routeIcon">🌻</span>
+          <b id="routeName">Zonnig</b><small id="routeLabel">1</small>
+        </button>
+      </div>
+      <div class="daily-shortcuts">
+        <button class="big-btn daily" id="btnDaily">
+          <span class="bb-text">
+            <span class="daily-top"><b data-t="daily">Dagpuzzel</b><span id="dailyFaces"></span><span id="dailyHomeReward" hidden></span></span>
+            <small id="dailyLabel" class="fit-row" data-min="80">Puzzel van vandaag</small>
+          </span>
+        </button>
+        <button class="mid-btn daily-calendar" id="btnCalendar"><span aria-hidden="true">📅</span><b data-t="dailyCalendar">Kalender</b></button>
+      </div>
+      <div class="row2">
+        <button class="mid-btn" id="btnLevels"><span>🗺️</span><b data-t="levels">Levels</b></button>
+        <button class="mid-btn" id="btnShop"><span>🛍️</span><b data-t="shop">Winkel</b><i class="mid-badge free" id="shopFree" data-t="shopFreeBadge" hidden>🎁 Gratis</i></button>
+        <button class="mid-btn" id="btnTrophies"><span>🏅</span><b data-t="prizes">Prijzen</b><i class="mid-badge" id="trophyCount">0</i></button>
+        <button class="mid-btn" id="btnRanking"><span>🏆</span><b data-t="ranking">Ranglijst</b><i class="mid-badge" id="rankBadge">#1</i></button>
+      </div>
+    </div>
+    <div class="goal" id="nextUnlock"></div>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" class="screen board-reward">
+    <div class="topbar">
+      <button class="icon-btn" id="btnHome" aria-label="Menu" data-t-label="menu">🏠</button>
+      <div class="title-wrap">
+        <div id="gameTitle">Level 1</div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <div id="flowMeter" class="flow-meter">
+          <span class="flow-name" data-t="flowName">⚡ Flow</span>
+          <span class="pips" role="img"><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i></span>
+          <b id="flowReward" hidden>+1 🪙</b>
+        </div>
+        <div id="gameMsg" aria-live="polite"></div>
+      </div>
+      <div class="chip score" id="score" hidden>🪙 0</div>
+      <button class="icon-btn" id="btnRestart" aria-label="Level opnieuw beginnen" data-t-label="restartLevel">↻</button>
+    </div>
+    <div class="traybar">
+      <div id="tray"><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
+      <!-- the helpers beside the tray: Spieken (peek) and Steen terugleggen (undo), cream cards under home and restart -->
+      <div class="toolbar">
+        <button class="tool" id="btnPeek"><span>👁️</span><b data-t="peekBtn">Spieken</b><i class="cnt">0</i></button>
+        <button class="tool" id="btnUndo"><span>↩️</span><b data-t="undoBtn">Terug</b><i class="cnt">0</i></button>
+      </div>
+      <div class="chal-clock" id="chalClock" hidden></div><!-- a challenge: my time and theirs (circles/challenge.js) -->
+    </div>
+    <div id="boardWrap"><div id="board"></div></div>
+  </section>
+
+  <!-- LEVELS -->
+  <section id="levels" class="screen">
+    <div class="header"><button class="icon-btn back">←</button><h2 data-t="levels">Levels</h2><div class="chip" id="lvStars">⭐ 0</div></div>
+    <!-- the whole page under the header scrolls as one (the owner 2026-12-19): the route switch and the filter move with the levels -->
+    <div class="scroll">
+      <div class="lv-route" id="lvRoute" hidden></div>
+      <div class="shop-tabs" id="levelsFilter" role="group">
+        <button id="lvAll" type="button" data-t="levelsAll">Alle</button>
+        <button id="lvMissing" type="button">Geen 3★</button>
+      </div>
+      <p class="card level-hold" id="levelHold" role="status" hidden></p>
+      <div id="lvReplay"></div><div class="level-grid" id="levelGrid"></div>
+    </div>
+  </section>
+
+  <!-- DAILY -->
+  <section id="daily" class="screen">
+    <div class="header"><button class="icon-btn back">←</button><h2 data-t="daily">Dagpuzzel</h2><div class="chip" id="dStreak">🔥 0</div></div>
+    <div class="scroll">
+      <div class="card streak-card">
+        <div class="flame">🔥</div>
+        <div><b id="streakText">0 dagen op rij</b><small id="bestText">Record: 0 dagen</small></div>
+      </div>
+      <div class="card cal" id="calCard">
+        <div class="cal-head">
+          <button class="icon-btn small" id="calPrev">‹</button>
+          <div class="cal-mid"><b id="calTitle">oktober 2026</b><div class="cal-count" id="calCount"></div></div>
+          <button class="icon-btn small" id="calNext">›</button>
+          <button class="btn2 slim" id="calMore" data-t="calMore">Hele maand</button>
+        </div>
+        <div class="cal-days"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-less"><button class="btn2 slim" id="calLess" data-t="calLess">Kleiner</button></div>
+      </div>
+      <div id="dayTimeBox"></div>
+      <button class="big-btn play" id="btnPlayDaily"><span class="bb-icon">▶</span><span class="bb-text"><b data-t="playDaily">Speel</b><small id="dailyDateLabel" class="one-row fit-row">vandaag</small></span></button>
+      <button class="catch-up" id="btnCatchUp" hidden></button>
+    </div>
+  </section>
+
+  <!-- RANKING -->
+  <section id="ranking" class="screen">
+    <div class="header"><button class="icon-btn back">←</button><h2 data-t="ranking">Ranglijst</h2><button class="name-chip" id="rankName" aria-label="Mijn profiel">😊</button></div>
+    <div class="scroll">
+      <div id="circleBar"></div>
+      <div class="rk-tabs"><button id="rkWeek" class="on" data-t="thisWeek">📅 Deze week</button><button id="rkAll" data-t="allTime">🏆 All-time</button></div>
+      <div class="rank-viewport" id="rankViewport">
+        <div class="rank-list" id="rankList"></div>
+        <div class="rank-list rank-next" id="rankNext" aria-hidden="true" inert hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIZES -->
+  <section id="trophies" class="screen">
+    <div class="header"><button class="icon-btn back">←</button><h2 data-t="trophyCabinet">Prijzenkast</h2><div class="chip" id="trCount">🏅 0</div></div>
+    <div class="scroll"><div id="statsBox"></div><div id="trophyGrid"></div></div>
+  </section>
+
+  <!-- SHOP -->
+  <section id="shop" class="screen">
+    <div class="header"><button class="icon-btn back">←</button><h2 data-t="shop">Winkel</h2><div class="chip" id="shopCoins">🪙 0</div></div>
+    <div class="shop-tabs" id="shopTabs"></div>
+    <div class="shop-view" id="shopView"></div>
+  </section>
+
+  <!-- THEMES -->
+  <section id="themes" class="screen">
+    <div class="header"><button class="icon-btn back">←</button><h2 data-t="themes">Thema's</h2><div class="chip" id="thStars">⭐ 0</div></div>
+    <div class="scroll">
+      <div id="sunCard"></div>
+      <h3 class="sec" data-t="tilesHead">Stenen</h3>
+      <div class="theme-list" id="tileThemes"></div>
+      <h3 class="sec" data-t="bgHead">Achtergrond</h3>
+      <div class="bg-list" id="bgThemes"></div>
+    </div>
+  </section>
+</div>
+
+<div id="flash"></div>
+<canvas id="fx"></canvas>
+<div id="toast"></div>
+<div id="modal" class="hidden"><div class="modal-box" id="modalBox"></div></div>
+
+<script id="boot">
+/* Self-update: the app downloads newer game files from the website (js/update.js checkUpdate)
+   and keeps them on the phone. On start we use that downloaded version when it is newer
+   than the one built into the app; if it does not start properly, we fall back at once. */
+(function () {
+  var BUILT = '2.02.24';
+  var KEY = 'omamj.code', FILES = [
+    'tiles.js',
+    'js/core/audio.js',
+    'layouts.js',
+    'js/core/play.js',
+    'js/core/ways.js',
+    'hard.js',
+    'levels-hard.js',
+    'levels-early.js',
+    'js/rules.js',
+    'js/lang.js',
+    'js/core/util.js',
+    'js/core/popups.js',
+    'js/core/words.js',
+    'js/features/shop/catalog.js',
+    'js/features/figure/figure.js',
+    'js/features/family/inbox.js',
+    'js/features/shop/shop.js',
+    'js/core/save.js',
+    'js/core/auth.js',
+    'js/features/rewards/streak.js',
+    'js/features/grandma/grandma.js',
+    'js/core/routes.js',
+    'js/features/grandma/back_to_sunny.js',
+    'js/features/redo/redo.js',
+    'js/features/trophies/trophies.js',
+    'js/features/looks/looks.js',
+    'js/core/fx.js',
+    'js/core/update.js',
+    'js/core/screens.js',
+    'js/features/looks/screen.js',
+    'js/features/shop/screen.js',
+    'js/features/trophies/screen.js',
+    'js/features/settings/settings.js',
+    'js/core/half_board.js',
+    'js/board.js',
+    'js/specials.js',
+    'js/features/tips/tips.js',
+    'js/features/intro.js',
+    'js/features/lessons.js',
+    'js/features/clock/clock.js',
+    'js/features/still/still.js',
+    'js/features/loss/loss.js',
+    'js/features/rewards/tasks.js',
+    'js/features/rewards/chest.js',
+    'js/features/rewards/lucky.js',
+    'js/features/rewards/gift.js',
+    'js/features/rewards/grit.js',
+    'js/core/telemetry.js',
+    'js/features/family/week.js',
+    'js/features/family/ranking.js',
+    'js/features/family/race.js',
+    'js/features/family/daytime.js',
+    'js/features/family/lift.js',
+    'js/features/family/card.js',
+    'js/features/family/score_card.js',
+    'js/features/family/presence.js',
+    'js/features/family/passed.js',
+    'js/features/family/profile.js',
+    'js/features/restore/restore.js',
+    'js/features/account/account.js',
+    'js/features/move/move.js',
+    'js/features/move/app.js',
+    'js/features/family/hearts.js',
+    'js/features/circles/circles.js',
+    'js/features/circles/families.js',
+    'js/features/circles/screen.js',
+    'js/features/circles/pass.js',
+    'js/features/circles/pass_apple.js',
+    'js/features/circles/invite.js',
+    'js/features/circles/share.js',
+    'js/features/circles/challenge.js',
+    'js/features/circles/challenge_wait.js',
+    'js/features/tryout/boards.js',
+    'js/features/tryout/tryout.js',
+    'js/features/figure/wardrobe.js',
+    'js/features/figure/news.js',
+    'js/features/ads/ads.js',
+    'js/features/ads/web.js',
+    'js/features/ads/screen.js',
+    'js/features/start/grow.js',
+    'js/features/welcome/welcome.js',
+    'js/features/rewards/win_earnings.js',
+    'js/features/win.js',
+    'js/features/remind/remind.js',
+    'js/main.js'
+  ];
+  function newer(a, b) { a = String(a).split('.'); b = String(b).split('.'); for (var i = 0; i < Math.max(a.length, b.length); i++) { var x = +a[i] || 0, y = +b[i] || 0; if (x !== y) return x > y; } return false; }
+  function builtIn() { FILES.forEach(function (f) { var s = document.createElement('script'); s.src = f; s.async = false; document.body.appendChild(s); }); }
+  var c = null;
+  try { if (location.protocol === 'file:' || (window.__omaShell && window.__omaShell.live)) c = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { c = null; }
+  // starts of this version that did not finish: in a key of its own, so that a start does not write the whole version back
+  var FAIL = 'omamj.codefail', fails = 0;
+  try { var f = (localStorage.getItem(FAIL) || '').split('|'); fails = c ? Math.max(c.fail || 0, f[0] === c.v ? +f[1] || 0 : 0) : 0; } catch (e) { }
+  if (c && fails >= 2) { try { localStorage.setItem('omamj.badv', c.v); localStorage.removeItem(KEY); } catch (e) { } c = null; }
+  if (!c || !c.v || !newer(c.v, BUILT) || !c.js) {
+    if (c && !newer(c.v, BUILT)) { try { localStorage.removeItem(KEY); } catch (e) { } }   // the app itself is newer now
+    window.__mjCode = BUILT; builtIn(); return;
+  }
+  try {
+    localStorage.setItem(FAIL, c.v + '|' + (fails + 1));
+    window.__mjCode = c.v;
+    var st = document.createElement('style'); st.textContent = c.css;
+    var link = document.getElementById('css'); link.parentNode.replaceChild(st, link);
+    var boot = document.getElementById('boot');
+    document.body.innerHTML = c.body;
+    document.body.appendChild(boot);
+    c.js.forEach(function (code) { var s = document.createElement('script'); s.text = code; document.body.appendChild(s); });
+  } catch (e) { }
+  // safety net: if the downloaded version does not start, throw it away and use the built-in one
+  setTimeout(function () { if (!window.__mjReady) { try { localStorage.setItem('omamj.badv', c.v); localStorage.removeItem(KEY); } catch (e) { } location.reload(); } }, 5000);
+})();
+</script>
+</body>
+</html>
