@@ -1,0 +1,20 @@
+{
+ "sha": "9571e75d65c5bfaaad9f60fc6087e95891325115",
+ "branch": "next",
+ "id": "51891926752-1",
+ "ok": true,
+ "result": "success",
+ "parts": 4,
+ "counts": [
+  "221/221",
+  "222/222",
+  "222/222",
+  "221/221"
+ ],
+ "failed": [],
+ "flaky": [
+  "⚠ popups: every pop-up has the same arrangement on every phone as on the owner's phone, en  [t_popups.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/51892006855",
+ "t": "2026-12-26T03:59:36.771Z"
+}
