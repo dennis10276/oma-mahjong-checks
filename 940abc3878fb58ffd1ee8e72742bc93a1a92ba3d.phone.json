@@ -1,0 +1,23 @@
+{
+ "sha": "940abc3878fb58ffd1ee8e72742bc93a1a92ba3d",
+ "branch": "wip/android-whole-screen-33",
+ "id": "51972946672-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 2,
+ "counts": [
+  "api34: 5 failed",
+  "api35: 1 failed"
+ ],
+ "failed": [
+  "INVITE FAIL api34: whole screen: the first lesson hides the clock",
+  "INVITE FAIL api34: whole screen: a level hides the clock (waited 20 s)",
+  "INVITE FAIL api34: first start reads the invite from the clipboard (waited 60 s)",
+  "INVITE FAIL api34: the game keeps the code (waited 60 s)",
+  "INVITE FAIL api34: the clipboard is cleared after use (waited 20 s)",
+  "INVITE FAIL api35: whole screen: no note of Android over the level"
+ ],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/51973104366",
+ "t": "2026-12-26T16:24:57.915Z"
+}
