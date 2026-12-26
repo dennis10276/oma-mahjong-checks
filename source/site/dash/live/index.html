@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Oma's Mahjong live</title>
+<link rel="icon" href="../../favicon.png">
+<!-- The live dashboard, all players: today, players, families, website, releases. One player at a time: ../ . Admin only: this page holds no data; everything is read with the admin's sign-in. -->
+<link rel="stylesheet" href="../look.css?v=8c98d5c53617">
+<link rel="stylesheet" href="live.css?v=e976b5828d4a">
+<link rel="stylesheet" href="release.css?v=0821257264ea">
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1>live<span> / alle spelers</span></h1>
+    <span class="muted" id="stamp" title="Bijgewerkt"></span>
+    <span class="grow"></span>
+    <button class="btn data" id="reload" title="Vernieuwen" aria-label="Vernieuwen">↻</button>
+    <a href="../">Per speler</a>
+    <span id="authBox"></span>
+  </div>
+  <section id="gate" hidden>
+    <h2>Alleen voor de beheerder</h2>
+    <p class="muted">Log in met het Google-account dat beheerder is. Deze pagina bevat zelf geen gegevens: alles komt uit de database, die het alleen aan de beheerder geeft.</p>
+  </section>
+  <div class="data">
+    <nav class="nav-tabs" id="navTabs" aria-label="Onderdelen">
+      <button type="button" class="nav-tab on" data-tab="today">Vandaag</button>
+      <button type="button" class="nav-tab" data-tab="people">Spelers</button>
+      <button type="button" class="nav-tab" data-tab="family">Families</button>
+      <button type="button" class="nav-tab" data-tab="site">Website</button>
+      <button type="button" class="nav-tab" data-tab="release">Releases<span class="cnt" id="cnt-release" hidden></span></button>
+    </nav>
+
+    <div class="tab-pane" id="tab-today">
+      <a class="waiting" href="https://claude.ai/artifact/Kqh6Nib8BEgGbPVe3Us8TD" target="_blank" rel="noopener"><span>Wacht op jou<small>Alle vragen, het belangrijkste eerst</small></span> <i>→</i></a>
+      <h2>Aandacht nodig</h2><div id="todo"><p class="muted">Laden…</p></div>
+      <h2>Spelers</h2><div id="kpis" class="kpi-strip"></div>
+      <h2>Vastgelopen</h2><div id="stuck"></div>
+      <h2>Laatste fouten in de app</h2><div id="errors"></div>
+    </div>
+
+    <div class="tab-pane" id="tab-people" hidden>
+      <div class="sub-tabs" id="subTabs" role="group" aria-label="Spelers">
+        <button type="button" class="chip-btn on" data-sub="who">Wie is wie</button>
+        <button type="button" class="chip-btn" data-sub="did">Wat ze deden</button>
+        <button type="button" class="chip-btn" data-sub="back">Terugkomen</button>
+        <button type="button" class="chip-btn" data-sub="looks">Uiterlijk</button>
+      </div>
+      <div class="sub-pane" id="whoPane"><div id="people"></div></div>
+      <div class="sub-pane" id="didPane" hidden><p class="fine">De laatste 24 uur</p><div id="activity"></div></div>
+      <div class="sub-pane" id="backPane" hidden><div id="back"></div></div>
+      <div class="sub-pane" id="looksPane" hidden><div id="looks"></div></div>
+    </div>
+
+    <div class="tab-pane" id="tab-family" hidden>
+      <div class="grid">
+        <section><h2>Kringen</h2><div id="circles"></div></section>
+        <section><h2>Betalingen (Familiepas)</h2><div id="payments"></div></section>
+        <section class="wide"><h2>Meldingen en privacy</h2><div id="care"></div></section>
+        <section class="wide"><h2>Uitnodigingen: wie bracht wie</h2><div id="network"></div></section>
+      </div>
+    </div>
+
+    <div class="tab-pane" id="tab-site" hidden><div id="site"></div></div>
+
+    <div class="tab-pane" id="tab-release" hidden>
+      <section id="release" hidden></section>
+      <div id="releaseOver"></div>
+      <section><h2>Versies op de telefoons</h2><div id="app"></div></section>
+    </div>
+  </div>
+</main>
+
+<div class="dossier-wrap" id="dossier" hidden role="dialog" aria-modal="true" aria-label="Spelersdossier">
+  <div class="dossier" id="dossierInner"></div>
+</div>
+
+<script src="../../play/js/rules.js"></script>
+<script src="../auth.js?v=80d2255ab2c6"></script>
+<script src="../../play/js/features/shop/catalog.js"></script>
+<script src="../../play/js/features/figure/figure.js"></script>
+<script src="stats.js?v=238dcaef9315"></script>
+<script src="release.js?v=7c14298c5dfb"></script>
+<script src="live.js?v=b2114ab57487"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+/* What a win earns (features/rewards/win_earnings.js): coins, week points, stars, the next level, daily tasks and the extras for
+   levels and days in a row. The amounts were recorded on 24 Dec 2026 from the game as it was then, before this work moved out
+   of the win screen, so a move or a clean-up of the code cannot change what a player gets. On 25 Dec 2026 the coins of the new
+   prizes came on top (a first step reached by that very win), measured on the game before and after the move: the same.
+   Each case starts a level as the game does, says how it was played (what the board gave, helpers used) and wins it; it looks at what
+   the player then has and at what the win screen says. */
+'use strict';
+const { TODAY } = require('./lib');
+
+const task = (id, goal, prog = 0) => ({ id, goal, prog, done: false });
+const OTHER_TASKS = [task('flips', 99), task('pairs', 999), task('heart', 9)];   // three tasks a win does not touch
+// what every case has, unless it says otherwise: a player on level 23 of the steep route and 13 of the sunny one
+const base = () => ({ name: 'Ik', pid: 'test-winearn', level: 23, coins: 100, seen: { all: 1 }, sun: { level: 13, stars: { 12: 2 }, pts: {} },
+  stars: { 20: 2, 21: 3 }, tasks: { date: TODAY, list: OTHER_TASKS, chest: false } });
+
+/* start: how the level opens; save: what this player has besides `base`; played: how it went.
+   earns: screen = the line on the win screen; the rest = what is really added to the save: coins (daily tasks, prizes and days in a row
+   too, which the line does not count), week points, stars, next level, wins, wins in a row, the gold pair promised for a level, daily
+   tasks done, the best score of this level, and the cups and the promise of the gold pair the screen shows */
+const CASES = [
+  { name: 'sunny, PERFECT', start: ['startSun', 13],
+    earns: { screen: '+8 🪙 · +25 pt', coins: 8, week: 25, stars: 3, next: 1, wins: 1, row: 1, best: 1150 } },
+  { name: 'sunny, one helper', start: ['startSun', 13], played: { usedHint: true },
+    earns: { screen: '+6 🪙 · +25 pt', coins: 6, week: 25, stars: 2, next: 1, wins: 1, row: 1, best: 1100 } },
+  { name: 'sunny, played again', start: ['startSun', 12],
+    earns: { screen: '+4 🪙 · +0 pt', coins: 4, stars: 1, wins: 1, best: 1150 } },
+  { name: 'sunny, third win in a row', start: ['startSun', 13], save: { winStreak: 2 },
+    earns: { screen: '+8 🪙 · +25 pt', coins: 13, week: 25, stars: 3, next: 1, wins: 1, row: 1, gold: 'sunny 14', best: 1150, extra: 1 } },
+  { name: 'steep, PERFECT', start: ['startLevel', 23],
+    earns: { screen: '+8 🪙 · +25 pt', coins: 8, week: 25, stars: 3, next: 1, wins: 1, row: 1, best: 1150 } },
+  { name: 'steep, two helpers', start: ['startLevel', 23], played: { usedHint: true, usedShuffle: true },
+    earns: { screen: '+6 🪙 · +25 pt', coins: 6, week: 25, stars: 1, next: 1, wins: 1, row: 1, best: 1050 } },
+  { name: 'steep, the calm clock', start: ['startLevel', 23], played: { clock: { calm: true } },
+    earns: { screen: '+6 🪙 · +25 pt', coins: 6, week: 25, stars: 2, next: 1, wins: 1, row: 1, best: 1100 } },
+  { name: 'steep, the board of the intro film', start: ['startLevel', 23], played: { film: true },
+    earns: { screen: '+0 🪙 · +0 pt', stars: 3, next: 1, best: 1150 } },
+  { name: 'steep, a big board', start: ['startLevel', 30], save: { level: 30 },
+    earns: { screen: '+12 🪙 · +25 pt', coins: 37, week: 25, stars: 3, next: 1, wins: 1, row: 1, best: 1150 } },
+  { name: 'steep, third win in a row', start: ['startLevel', 23], save: { winStreak: 2 },
+    earns: { screen: '+8 🪙 · +25 pt', coins: 13, week: 25, stars: 3, next: 1, wins: 1, row: 1, gold: 'steep 24', best: 1150, extra: 1 } },
+  { name: 'steep, after the full wins of the week', start: ['startLevel', 23], fullWeek: true,
+    earns: { screen: '+2 🪙 · +25 pt', coins: 2, week: 25, stars: 3, next: 1, wins: 1, row: 1, best: 1150 } },
+  { name: 'steep, again from 2 stars to PERFECT', start: ['startLevel', 20],
+    earns: { screen: '+4 🪙 · +0 pt', coins: 4, stars: 1, wins: 1, best: 1150 } },
+  { name: 'steep, again after PERFECT', start: ['startLevel', 21],
+    earns: { screen: '+0 🪙 · +0 pt', wins: 1, best: 1150 } },
+  { name: 'steep, an old save that wrote its stars as L20', start: ['startLevel', 20], save: { stars: { L20: 2 } },
+    earns: { screen: '+4 🪙 · +0 pt', coins: 4, stars: 1, wins: 1, best: 1150 } },
+  { name: 'daily of today, PERFECT', start: ['startDaily', TODAY],
+    earns: { screen: '+10 🪙 · +20 pt', coins: 15, week: 20, stars: 3, wins: 1, best: 1150 } },
+  { name: 'daily of today, one helper', start: ['startDaily', TODAY], played: { rescued: true },
+    earns: { screen: '+8 🪙 · +20 pt', coins: 13, week: 20, stars: 2, wins: 1, best: 1100 } },
+  { name: 'daily of today, played again', start: ['startDaily', TODAY], save: { daily: { [TODAY]: 3 } },
+    earns: { screen: '+0 🪙 · +0 pt', wins: 1, best: 1150 } },
+  { name: 'daily of yesterday, caught up', start: ['startDaily', '2026-10-06'],
+    earns: { screen: '+0 🪙 · +20 pt', coins: 5, week: 20, stars: 3, wins: 1, best: 1150 } },
+  { name: 'daily that makes seven days in a row', start: ['startDaily', TODAY], save: { daily: Object.fromEntries(['01', '02', '03', '04', '05', '06'].map(d => ['2026-10-' + d, 3])) },
+    earns: { screen: '+10 🪙 · +20 pt', coins: 50, week: 20, stars: 3, wins: 1, best: 1150 } },
+  { name: 'a win that finishes daily tasks', start: ['startLevel', 23], save: { tasks: { date: TODAY, list: [task('levels', 3, 2), task('stars3', 2, 1), task('heart', 9)], chest: false } },
+    earns: { screen: '+8 🪙 · +25 pt', coins: 12, week: 25, stars: 3, next: 1, wins: 1, row: 1, tasks: 2, best: 1150 } },
+  { name: 'a win that reaches a week cup', start: ['startLevel', 23], weekPts: true,
+    earns: { screen: '+23 🪙 · +25 pt', coins: 23, week: 25, stars: 3, next: 1, wins: 1, row: 1, best: 1150, cups: 1 } },
+];
+
+const winCase = (p, c) => p.evaluate(async c => {
+  localStorage.removeItem('omamj.cur');
+  if (c.fullWeek) S.coinWeek = { id: ShopEconomy.weekIdOf(gameNow()), wins: SHOP_RULES.coins.fullMainWinsPerWeek };
+  if (c.weekPts) { WeekEconomy.ensureWeek(S); S.wk.pts = WeekEconomy.getCupGoalState(S).nextAt - 1; }
+  __mj[c.start[0]](c.start[1]);
+  for (let i = 0; i < 300 && !(__mj.G && !document.querySelector('#buildMsg') && (__mj.G.level === c.start[1] || __mj.G.date === c.start[1])); i++) await new Promise(r => setTimeout(r, 100));
+  const G = __mj.G;
+  Object.assign(G, { boardCoins: 4, score: 1000, elapsed: 60 }, c.played || {});
+  const was = JSON.parse(JSON.stringify(S));
+  win();
+  const now = JSON.parse(JSON.stringify(S));
+  for (let i = 0; i < 100 && !document.querySelector('.win-payout'); i++) await new Promise(r => setTimeout(r, 100));
+  const el = document.querySelector('.win-payout');
+  const cups = document.querySelectorAll('.win-cup').length, extra = !!document.querySelector('.win-mom');
+  return { was, now, screen: el && el.textContent, cups, extra, score: G.score };
+}, c);
+
+/* What the win changed, in one flat list; what stayed the same is left out. */
+const gains = ({ was, now, screen, cups, extra }, [start, key]) => {
+  const stars = s => start === 'startDaily' ? s.daily[key] : start === 'startSun' ? s.sun.stars[key] : Math.max(s.stars[key] || 0, s.stars['L' + key] || 0);
+  const up = (a = 0, b = 0) => b - a;
+  const list = {
+    coins: up(was.coins, now.coins), week: up(was.wk && was.wk.pts, now.wk && now.wk.pts), stars: up(stars(was), stars(now)),
+    next: start === 'startSun' ? up(was.sun.level, now.sun.level) : up(was.level, now.level), wins: up((was.stats || {}).wins, (now.stats || {}).wins),
+    row: up(was.winStreak, now.winStreak), gold: now.momentumLevel ? (now.momentumSun ? 'sunny ' : 'steep ') + now.momentumLevel : 0,
+    tasks: now.tasks.list.filter(t => t.done).length, best: ((start === 'startDaily' ? now.dayPts : start === 'startSun' ? now.sun.pts : now.lvlPts) || {})[key] || 0,
+    cups, extra: Number(extra),
+  };
+  return { screen, ...Object.fromEntries(Object.entries(list).filter(([, v]) => v)) };
+};
+
+module.exports = CASES.map(c => ({
+  name: 'win earns: ' + c.name,
+  async run(t) {
+    const p = await t.phone({ state: { ...base(), ...(c.save || {}) } });
+    t.eq(gains(await winCase(p, c), c.start), c.earns, 'what the player gets');
+  },
+}));
