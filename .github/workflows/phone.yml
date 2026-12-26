@@ -1,0 +1,132 @@
+# Runs in the PUBLIC checks repo, never in the game repo (there it lives as source/tools/checks/phone.yml and is sent
+# along with every phone snapshot by tools/checks/phone_tree.sh + send.sh). A phone snapshot is a branch phone/<branch>
+# that holds the finished test app and the phone check script. The test app runs on three Android emulators on
+# GitHub's own machines, as the game repo's workflow "Phone check" always did (same steps, same one retry when the
+# emulator itself never came up). The last job writes the outcome to the branch `results` as
+# <commit of the game repo>.phone.json; a commit status links to this run. The polling fallback reads the outcome file.
+name: Phone check
+on:
+  push:
+    branches: ['phone/**']
+permissions:
+  contents: read
+concurrency:
+  group: phone-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  emulator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [29, 35, 36]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Allow the emulator to use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Emulator, Android API ${{ matrix.api }}
+        id: first
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash run_phone.sh ${{ matrix.api }}
+      # the first try failed: a real failure (the check ran) or the emulator never came up (no marker)?
+      - name: Did the phone check run?
+        id: why
+        if: steps.first.outcome == 'failure'
+        run: |
+          if [ -f phone-check/api${{ matrix.api }}/started ]; then
+            echo "The phone check ran and found a problem: no retry."; echo "retry=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::The emulator did not come up (download or boot problem, not the app): trying once more."
+            echo "retry=yes" >> "$GITHUB_OUTPUT"
+            rm -rf phone-check phone-log-api*.txt; sleep 30
+          fi
+      - name: Emulator, Android API ${{ matrix.api }} (second try, emulator problem)
+        id: second
+        if: steps.why.outputs.retry == 'yes'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash run_phone.sh ${{ matrix.api }}
+      - name: Result
+        if: steps.first.outcome == 'failure' && steps.why.outputs.retry != 'yes'
+        run: exit 1
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: phone-check-api${{ matrix.api }}
+          path: phone-check/
+          retention-days: 14
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: phone-log-api${{ matrix.api }}
+          path: phone-log-api${{ matrix.api }}.txt
+          if-no-files-found: ignore
+          retention-days: 7
+  report:
+    name: Result for the game repo
+    needs: emulator
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: phone-log-api*
+          path: logs
+          merge-multiple: true
+      - name: Write <commit>.phone.json on the branch results
+        env:
+          RESULT: ${{ needs.emulator.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          node - <<'JS'
+          const fs = require('fs');
+          const src = JSON.parse(fs.readFileSync('SOURCE.json', 'utf8'));
+          if (!/^[0-9a-f]{7,40}$/.test(src.sha || '')) { console.log('no commit named in SOURCE.json: nothing to report'); process.exit(0); }
+          const logs = fs.existsSync('logs') ? fs.readdirSync('logs').filter(f => /^phone-log-api\d+\.txt$/.test(f)).sort() : [];
+          const lines = f => fs.readFileSync('logs/' + f, 'utf8').split('\n');
+          const failed = logs.flatMap(f => lines(f).filter(l => /^[A-Z]+ FAIL\b/.test(l)).map(l => l.trim()));
+          const out = {
+            sha: src.sha, branch: src.branch || '', id: src.id || '', ok: process.env.RESULT === 'success', result: process.env.RESULT, parts: logs.length,
+            counts: logs.map(f => { const api = /api\d+/.exec(f)[0], n = lines(f).filter(l => /^[A-Z]+ FAIL\b/.test(l)).length, done = lines(f).some(l => /^REMIND api\d+: \d+ failed/.test(l)); return api + (done ? (n ? ': ' + n + ' failed' : ': ok') : ': did not finish'); }),
+            failed, flaky: [], run: process.env.RUN_URL, t: new Date().toISOString(),
+          };
+          fs.writeFileSync(process.env.RUNNER_TEMP + '/result.json', JSON.stringify(out, null, 1) + '\n');
+          fs.writeFileSync(process.env.RUNNER_TEMP + '/sha', src.sha);
+          console.log(out);
+          JS
+          [ -f "$RUNNER_TEMP/sha" ] || exit 0
+          PUSH_URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" bash put_result.sh "$RUNNER_TEMP/result.json" "$(cat "$RUNNER_TEMP/sha").phone.json"
+
+      - name: Report the result on the game commit
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ secrets.CHECKS_STATUS_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}
+          RESULT: ${{ needs.emulator.result == 'success' && job.status == 'success' && 'success' || 'failure' }}
+        run: bash commit_status.sh 'Public Android emulators'
