@@ -1,0 +1,27 @@
+{
+ "sha": "984c77ec47e10890573500ec1a58185f6a104084",
+ "branch": "wip/android-whole-screen-33",
+ "id": "51975191983-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 3,
+ "counts": [
+  "api33: 3 failed",
+  "api34: 3 failed",
+  "api35: 3 failed"
+ ],
+ "failed": [
+  "INVITE FAIL api33: three buttons: our pop-up is there",
+  "INVITE FAIL api33: three buttons: Allow hides the clock on the home screen (waited 15 s)",
+  "INVITE FAIL api33: three buttons: the buttons are away in a level",
+  "INVITE FAIL api34: three buttons: our pop-up is there",
+  "INVITE FAIL api34: three buttons: Allow hides the clock on the home screen (waited 15 s)",
+  "INVITE FAIL api34: three buttons: the buttons are away in a level",
+  "INVITE FAIL api35: whole screen: no note of Android over the first lesson",
+  "INVITE FAIL api35: whole screen: no note of Android over the level",
+  "INVITE FAIL api35: three buttons: our pop-up is there"
+ ],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/51975341268",
+ "t": "2026-12-26T16:40:31.880Z"
+}
