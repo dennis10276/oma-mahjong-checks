@@ -1,0 +1,21 @@
+{
+ "sha": "194eda9ab9ccf215bc6cc39f1db342e9faf057cc",
+ "branch": "next",
+ "id": "51923820556-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 4,
+ "counts": [
+  "221/222",
+  "222/222",
+  "222/222",
+  "221/222"
+ ],
+ "failed": [
+  "speed 22 Dec: endless moves change only transform and opacity (style.css), so a screen that stands still costs the phone nothing",
+  "intro: no www script calls Array.prototype.at (older Android WebViews lack it)"
+ ],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/51923887710",
+ "t": "2026-12-26T09:04:27.397Z"
+}
