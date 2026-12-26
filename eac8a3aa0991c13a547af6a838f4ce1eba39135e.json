@@ -1,0 +1,20 @@
+{
+ "sha": "eac8a3aa0991c13a547af6a838f4ce1eba39135e",
+ "branch": "next",
+ "id": "51983064872-1",
+ "ok": true,
+ "result": "success",
+ "parts": 4,
+ "counts": [
+  "227/227",
+  "228/228",
+  "228/228",
+  "227/227"
+ ],
+ "failed": [],
+ "flaky": [
+  "⚠ update: an installed 1.72 app starts the bundle of a newer version  [t_update.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/51983154791",
+ "t": "2026-12-26T17:47:21.829Z"
+}
