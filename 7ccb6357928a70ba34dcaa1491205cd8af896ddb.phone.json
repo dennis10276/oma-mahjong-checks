@@ -1,0 +1,17 @@
+{
+ "sha": "7ccb6357928a70ba34dcaa1491205cd8af896ddb",
+ "branch": "wip/android-whole-screen",
+ "id": "51998539420-1",
+ "ok": true,
+ "result": "success",
+ "parts": 3,
+ "counts": [
+  "api29: ok",
+  "api35: ok",
+  "api36: ok"
+ ],
+ "failed": [],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/51998701564",
+ "t": "2026-12-26T19:53:56.708Z"
+}
