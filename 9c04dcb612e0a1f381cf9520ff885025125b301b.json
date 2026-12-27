@@ -1,0 +1,20 @@
+{
+ "sha": "9c04dcb612e0a1f381cf9520ff885025125b301b",
+ "branch": "next",
+ "id": "52144783838-1",
+ "ok": true,
+ "result": "success",
+ "parts": 4,
+ "counts": [
+  "237/237",
+  "236/236",
+  "237/237",
+  "237/237"
+ ],
+ "failed": [],
+ "flaky": [
+  "⚠ errors: in the app too, where the downloaded scripts are loose texts, an error says which file  [t_errors.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/52144889479",
+ "t": "2026-12-27T17:41:33.530Z"
+}
