@@ -1,0 +1,37 @@
+{
+ "sha": "77e7d690830908befcc3b94f2944b90c6c87b70a",
+ "branch": "next",
+ "id": "52152533169-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 4,
+ "counts": [
+  "234/238",
+  "234/237",
+  "237/238",
+  "233/238"
+ ],
+ "failed": [
+  "circles: seat 1, start a circle, invite link, join, only circle mates, message after the terms",
+  "family grow: a full family is no dead end for a new player: a family of their own (regression: only \"Begrepen!\" before)",
+  "real buttons: plain words only where we would rather not have a press",
+  "rank scroll: a slow drag follows the finger, a flick carries the list on; both come to rest on a whole row (the owner's phone and the smallest, strangers and family)",
+  "click log: the ranking extras: family and 🌐 chips, scroll depth, tap or swipe, PERFECT, Speel, the week goal, the news and where a heart came from",
+  "family grow: the ranking and the win box show the free places with an invite button (not full, not grandma, not Iedereen)",
+  "rank scroll: after a flick a tap on a row opens that row's card (a stranger and a family member), and a finger stops the glide to my own row",
+  "rank scroll: after a page swipe a redraw still waits; a new list frees the finger; the tap that stops a run on the card presses nothing; no dead stretch at an end; never at rest on the \"···\"; a page that scrolls itself keeps the card for itself",
+  "family launch: the win screen promotes a family and announces a fresh lifetime place",
+  "ranking opens: a list whose scores come in just after the screen opened still starts its run at the bottom",
+  "rank scroll: fresh scores while a finger moves the list do not cut the drag off; they show once the list is still; another page is drawn right away",
+  "quiet server: near the spending stop a win and the ranking do not read the family again; my own score still goes out",
+  "rank scroll: a finger on the gold card moves the list too (drag and flick); a tap on the card and a sideways swipe on it still work"
+ ],
+ "flaky": [
+  "⚠ challenge link, no name yet: gone or no internet says so, asks nothing, and opens the board once there is internet  [t_challenge.js]",
+  "⚠ circles: an invite and the welcome after moving wait for each other, whichever comes first; a challenge link waits too  [t_circles.js]",
+  "⚠ popups: a 3-star win fits too, after PERFECT has come up  [t_popups.js]",
+  "⚠ fewer popups: everything due at once gives one pop-up per visit, in order, none lost and none twice; back within 10 minutes is no new visit  [t_fewer_popups.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/52152640204",
+ "t": "2026-12-27T18:54:55.625Z"
+}
