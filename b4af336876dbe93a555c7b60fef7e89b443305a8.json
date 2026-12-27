@@ -1,7 +1,7 @@
 {
  "sha": "b4af336876dbe93a555c7b60fef7e89b443305a8",
- "branch": "next",
- "id": "52072432788-1",
+ "branch": "claude/check-1-0-27",
+ "id": "52075026982-1",
  "ok": false,
  "result": "failure",
  "parts": 4,
@@ -13,6 +13,6 @@
  ],
  "failed": [],
  "flaky": [],
- "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/52072509280",
- "t": "2026-12-27T07:03:56.157Z"
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/52075109406",
+ "t": "2026-12-27T07:28:40.545Z"
 }
