@@ -1,0 +1,26 @@
+{
+ "sha": "8bf4a22af6c553ed83cb4c63fb4a94e42c973158",
+ "branch": "claude/check-1-0-27",
+ "id": "52076689503-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 4,
+ "counts": [
+  "234/234",
+  "233/233",
+  "229/234",
+  "234/234"
+ ],
+ "failed": [
+  "play 21 Dec: no lag after the tap on Spelen or Zonnig either (home deals the next steep and sunny board beforehand), and after a win the next one",
+  "intro: a tap in a film that cannot be taken shows the same hint as the same tap in a real level",
+  "level gate: winning Steep 400 records the win and Next stops at the 401 hold",
+  "speed 22 Dec: a tap while that board is being dealt goes on with it (same board), and a deal that was kept is not looked up again",
+  "speed 22 Dec: home and the win screen deal the next boards in small steps, never in one long go"
+ ],
+ "flaky": [
+  "⚠ Monday podium: one size for every result, every body at the same scale, the button works during the build-up, reduced motion shows the end at once  [t_task17_podium.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/52076765000",
+ "t": "2026-12-27T08:00:48.201Z"
+}
