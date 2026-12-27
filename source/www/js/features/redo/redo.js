@@ -1,0 +1,1 @@
+"use strict";function applyRedo(e){const o=+e.redo;if(!o||!e.redoId||S.redoDone===e.redoId)return;S.redoDone=e.redoId,Routes.steep.backTo(o);const r=e=>Routes.steep.levelOf(e.key)>=o;dropBoards(r),G&&r(G)&&"game"!==curScreen&&(G=null),save();try{logEvt("redo",{from:o}),pushScore()}catch(e){}"undefined"!=typeof curScreen&&"home"===curScreen&&renderHome()}
