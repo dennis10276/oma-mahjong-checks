@@ -1,0 +1,21 @@
+{
+ "sha": "97251331ea837e0ead8fd6d25f1464b2503ead7b",
+ "branch": "next",
+ "id": "52141298050-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 4,
+ "counts": [
+  "236/237",
+  "236/236",
+  "237/237",
+  "236/237"
+ ],
+ "failed": [
+  "tips: a one-sentence tip or film text has no full stop",
+  "dashboard ranking: today and this week next to each player, above or below their own normal and by how much"
+ ],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/52141400289",
+ "t": "2026-12-27T17:13:42.477Z"
+}
