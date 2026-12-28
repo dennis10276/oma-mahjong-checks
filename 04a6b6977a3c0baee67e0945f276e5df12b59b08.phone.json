@@ -1,0 +1,17 @@
+{
+ "sha": "04a6b6977a3c0baee67e0945f276e5df12b59b08",
+ "branch": "wip/full-screen-build",
+ "id": "52208742045-1",
+ "ok": true,
+ "result": "success",
+ "parts": 3,
+ "counts": [
+  "api29: ok",
+  "api35: ok",
+  "api36: ok"
+ ],
+ "failed": [],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/52209068923",
+ "t": "2026-12-28T02:34:56.186Z"
+}
