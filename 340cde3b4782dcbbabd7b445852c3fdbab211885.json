@@ -1,0 +1,23 @@
+{
+ "sha": "340cde3b4782dcbbabd7b445852c3fdbab211885",
+ "branch": "next",
+ "id": "52458712626-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 4,
+ "counts": [
+  "272/272",
+  "272/272",
+  "271/271",
+  "270/271"
+ ],
+ "failed": [
+  "real rankings: larger groups show nearby real players with full leaderboard access"
+ ],
+ "flaky": [
+  "⚠ hearts: two hearts from one sender, the first with a text: every text shows, on the card and in the pop-up, and only once  [t_hearts.js]",
+  "⚠ B loss: \"Opnieuw proberen\" stands on the same spot of the phone in the plain pop-up, with the ways out and with the helper  [t_b_loss.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/52458818884",
+ "t": "2026-12-29T06:02:33.667Z"
+}
