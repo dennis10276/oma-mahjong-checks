@@ -1,0 +1,20 @@
+{
+ "sha": "bc014164adba6b67e9517d87f00074dfc514a593",
+ "branch": "next",
+ "id": "52523804838-1",
+ "ok": true,
+ "result": "success",
+ "parts": 4,
+ "counts": [
+  "273/273",
+  "273/273",
+  "272/272",
+  "272/272"
+ ],
+ "failed": [],
+ "flaky": [
+  "⚠ B loss: \"Opnieuw proberen\" stands on the same spot of the phone in the plain pop-up, with the ways out and with the helper  [t_b_loss.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/52524002775",
+ "t": "2026-12-29T13:05:17.951Z"
+}
