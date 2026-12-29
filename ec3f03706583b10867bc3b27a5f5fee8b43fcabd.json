@@ -1,7 +1,7 @@
 {
  "sha": "ec3f03706583b10867bc3b27a5f5fee8b43fcabd",
  "branch": "next",
- "id": "52615234310-1",
+ "id": "52620499605-1",
  "ok": true,
  "result": "success",
  "parts": 4,
@@ -12,7 +12,10 @@
   "273/273"
  ],
  "failed": [],
- "flaky": [],
- "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/52615413649",
- "t": "2026-12-29T21:32:26.261Z"
+ "flaky": [
+  "⚠ B loss: \"Opnieuw proberen\" stands on the same spot of the phone in the plain pop-up, with the ways out and with the helper  [t_b_loss.js]",
+  "⚠ challenge: two looks at once ask once, and a look that was busy during \"Niet nu\" does not ask again  [t_challenge.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/52620780101",
+ "t": "2026-12-29T22:04:45.005Z"
 }
