@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oma's Mahjong: voorwaarden / terms</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://omasmahjong.nl/en/terms/">
+<link rel="icon" href="favicon.png">
+<!-- Only sends people on: the text stands on omasmahjong.nl alone (source/website/pages). Old links may still point here.
+     Test: t_one_privacy.js. -->
+<script>
+  (function () {
+    var part = { voorwaarden: 'voorwaarden/', wissen: 'verwijderen/', en: 'en/terms/', 'delete': 'en/delete/' }[location.hash.slice(1)];
+    location.replace('https://omasmahjong.nl/' + (part || (/^nl/i.test(navigator.language) ? 'voorwaarden/' : 'en/terms/')));
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://omasmahjong.nl/en/terms/"></noscript>
+<style>body { font: 18px/1.6 system-ui, sans-serif; margin: 32px; }</style>
+</head>
+<body>
+<p><a href="https://omasmahjong.nl/voorwaarden/">Voorwaarden</a> · <a href="https://omasmahjong.nl/verwijderen/">Gegevens verwijderen</a></p>
+<p lang="en"><a href="https://omasmahjong.nl/en/terms/">Terms</a> · <a href="https://omasmahjong.nl/en/delete/">Delete my data</a></p>
+</body>
+</html>
