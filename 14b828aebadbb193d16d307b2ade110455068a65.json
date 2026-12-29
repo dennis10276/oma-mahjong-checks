@@ -1,0 +1,24 @@
+{
+ "sha": "14b828aebadbb193d16d307b2ade110455068a65",
+ "branch": "next",
+ "id": "52453187906-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 4,
+ "counts": [
+  "272/272",
+  "270/272",
+  "270/271",
+  "271/271"
+ ],
+ "failed": [
+  "covered: nothing lies over words or a button, a level and its win screen, nl",
+  "live dashboard: how far new players come before a name, also who only did the practice boards (owner, 28 Dec 2026)",
+  "rows: nothing drops to the next line, 320 to 430 wide, a level and its win screen, nl"
+ ],
+ "flaky": [
+  "⚠ B loss: \"Opnieuw proberen\" stands on the same spot of the phone in the plain pop-up, with the ways out and with the helper  [t_b_loss.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/52453308299",
+ "t": "2026-12-29T05:20:05.038Z"
+}
