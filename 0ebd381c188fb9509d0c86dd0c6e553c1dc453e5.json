@@ -1,0 +1,20 @@
+{
+ "sha": "0ebd381c188fb9509d0c86dd0c6e553c1dc453e5",
+ "branch": "next",
+ "id": "52628796012-1",
+ "ok": true,
+ "result": "success",
+ "parts": 4,
+ "counts": [
+  "274/274",
+  "274/274",
+  "274/274",
+  "274/274"
+ ],
+ "failed": [],
+ "flaky": [
+  "⚠ week winner: the app stays open and the internet comes back; a reload before the pop-up closes gives nothing twice  [t_week_winner.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/52628913763",
+ "t": "2026-12-29T22:54:22.486Z"
+}
