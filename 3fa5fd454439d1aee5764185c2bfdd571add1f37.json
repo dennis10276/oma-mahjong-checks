@@ -1,0 +1,23 @@
+{
+ "sha": "3fa5fd454439d1aee5764185c2bfdd571add1f37",
+ "branch": "wip/board-answers",
+ "id": "52653085733-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 4,
+ "counts": [
+  "278/278",
+  "278/278",
+  "278/279",
+  "277/278"
+ ],
+ "failed": [
+  "phone sizes: no new rule for narrow phones in style.css (every screen shows the same on every phone)",
+  "dashboard play time: the period buttons change the graph and the words, and the choice stays"
+ ],
+ "flaky": [
+  "⚠ dashboard: video controls seek instantly, preserve paused state and scale playback speed  [t_dash_watch.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/52653251822",
+ "t": "2026-12-30T01:35:07.755Z"
+}
