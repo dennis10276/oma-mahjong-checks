@@ -1,0 +1,20 @@
+{
+ "sha": "a9d6f47d739042e36d2b5e6b9ed44f789db3c20a",
+ "branch": "next",
+ "id": "52660323920-1",
+ "ok": true,
+ "result": "success",
+ "parts": 4,
+ "counts": [
+  "279/279",
+  "279/279",
+  "278/278",
+  "278/278"
+ ],
+ "failed": [],
+ "flaky": [
+  "⚠ first lesson: the words break at the same spot on every phone, in both looks; the sentence at the tiles never lies over one  [t_d_first_lesson.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/52660431797",
+ "t": "2026-12-30T02:26:38.802Z"
+}
