@@ -1,0 +1,21 @@
+{
+ "sha": "86c2293ad762089850e5ac20a055a5a3217d591e",
+ "branch": "wip/board-helped",
+ "id": "52659012559-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 4,
+ "counts": [
+  "280/280",
+  "279/279",
+  "280/280",
+  "278/280"
+ ],
+ "failed": [
+  "dashboard play time: the period buttons change the graph and the words, and the choice stays",
+  "phone sizes: no new rule for narrow phones in style.css (every screen shows the same on every phone)"
+ ],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/52659153860",
+ "t": "2026-12-30T02:19:28.916Z"
+}
