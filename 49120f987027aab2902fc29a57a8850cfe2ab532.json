@@ -1,0 +1,24 @@
+{
+ "sha": "49120f987027aab2902fc29a57a8850cfe2ab532",
+ "branch": "next",
+ "id": "52655428168-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 4,
+ "counts": [
+  "279/279",
+  "279/279",
+  "278/278",
+  "276/278"
+ ],
+ "failed": [
+  "dashboard play time: the period buttons change the graph and the words, and the choice stays",
+  "phone sizes: no new rule for narrow phones in style.css (every screen shows the same on every phone)"
+ ],
+ "flaky": [
+  "⚠ week winner: the app stays open and the internet comes back; a reload before the pop-up closes gives nothing twice  [t_week_winner.js]",
+  "⚠ B loss: \"Opnieuw proberen\" stands on the same spot of the phone in the plain pop-up, with the ways out and with the helper  [t_b_loss.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/52655598621",
+ "t": "2026-12-30T01:51:07.774Z"
+}
