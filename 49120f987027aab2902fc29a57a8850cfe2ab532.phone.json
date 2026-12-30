@@ -1,0 +1,17 @@
+{
+ "sha": "49120f987027aab2902fc29a57a8850cfe2ab532",
+ "branch": "next",
+ "id": "52655444811-1",
+ "ok": true,
+ "result": "success",
+ "parts": 3,
+ "counts": [
+  "api29: ok",
+  "api35: ok",
+  "api36: ok"
+ ],
+ "failed": [],
+ "flaky": [],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/52655801298",
+ "t": "2026-12-30T01:50:05.296Z"
+}
