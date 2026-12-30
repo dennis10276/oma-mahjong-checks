@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oma's Mahjong: privacy</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://omasmahjong.nl/en/privacy/">
+<link rel="icon" href="favicon.png">
+<!-- Only sends people on: the text stands on omasmahjong.nl alone (source/website/pages). Old links may still point here.
+     Test: t_one_privacy.js. -->
+<script>
+  (function () {
+    var part = { nl: 'privacy/', en: 'en/privacy/' }[location.hash.slice(1)];
+    location.replace('https://omasmahjong.nl/' + (part || (/^nl/i.test(navigator.language) ? 'privacy/' : 'en/privacy/')));
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://omasmahjong.nl/en/privacy/"></noscript>
+<style>body { font: 18px/1.6 system-ui, sans-serif; margin: 32px; }</style>
+</head>
+<body>
+<p><a href="https://omasmahjong.nl/privacy/">Privacybeleid</a></p>
+<p lang="en"><a href="https://omasmahjong.nl/en/privacy/">Privacy policy</a></p>
+</body>
+</html>
