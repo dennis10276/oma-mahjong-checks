@@ -1,0 +1,20 @@
+{
+ "sha": "06987ecbf5a6d0ad1da8e348122a470445180333",
+ "branch": "wip/shop-area",
+ "id": "52638994885-1",
+ "ok": true,
+ "result": "success",
+ "parts": 4,
+ "counts": [
+  "274/274",
+  "274/274",
+  "274/274",
+  "274/274"
+ ],
+ "failed": [],
+ "flaky": [
+  "⚠ challenge: two looks at once ask once, and a look that was busy during \"Niet nu\" does not ask again  [t_challenge.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/52639116355",
+ "t": "2026-12-30T00:02:16.714Z"
+}
