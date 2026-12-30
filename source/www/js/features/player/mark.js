@@ -1,0 +1,1 @@
+"use strict";const GP={oma:"👵",opa:"👴"},gpOf=p=>p&&(p.me||p===S?!0===S.oma70&&GP[S.gp]&&S.gp:GP[p.gp]&&p.gp)||"",gpMark=p=>{const g=gpOf(p);return g?`<i class="gp-mark" title="${tx("gp_"+g)}">${GP[g]}</i>`:""};
