@@ -1,0 +1,22 @@
+{
+ "sha": "97074cd0cb2ad81a8d62f07b7315490212cbb2f8",
+ "branch": "release/check",
+ "id": "52913159811-1",
+ "ok": true,
+ "result": "success",
+ "parts": 6,
+ "counts": [
+  "183/183",
+  "184/184",
+  "260/260",
+  "184/184",
+  "184/184",
+  "183/183"
+ ],
+ "failed": [],
+ "flaky": [
+  "⚠ challenge: two looks at once ask once, and a look that was busy during \"Niet nu\" does not ask again  [t_challenge.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/52913246885",
+ "t": "2026-12-31T06:18:27.678Z"
+}
