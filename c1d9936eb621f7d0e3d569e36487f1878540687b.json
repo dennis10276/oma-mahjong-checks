@@ -1,0 +1,23 @@
+{
+ "sha": "c1d9936eb621f7d0e3d569e36487f1878540687b",
+ "branch": "release/check",
+ "id": "52899191194-1",
+ "ok": true,
+ "result": "success",
+ "parts": 6,
+ "counts": [
+  "179/179",
+  "181/181",
+  "180/180",
+  "181/181",
+  "181/181",
+  "256/256"
+ ],
+ "failed": [],
+ "flaky": [
+  "⚠ rows: a long message in the top bar of a level is never cut off, 320 to 430 wide  [t_rows.js]",
+  "⚠ hearts: a yellow heart flies in small from the side, pink comes only after it has landed and fills the whole screen, and only then the page begins; the second heart and a phone with less movement skip it  [t_hearts.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/52899310696",
+ "t": "2026-12-31T04:25:11.687Z"
+}
