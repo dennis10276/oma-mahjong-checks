@@ -1,0 +1,25 @@
+{
+ "sha": "d6106aa1e9348348ca3606f6ddd580aa5bb3c1e2",
+ "branch": "release/check",
+ "id": "52970034207-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 6,
+ "counts": [
+  "186/186",
+  "187/187",
+  "185/186",
+  "263/263",
+  "186/186",
+  "186/186"
+ ],
+ "failed": [
+  "tips: a one-sentence tip or film text has no full stop"
+ ],
+ "flaky": [
+  "⚠ Prep A preserves every legacy save and protects wallet spending  [t_prep_a.js]",
+  "⚠ first picture: a downloaded version shows my own home screen before its code runs, and nothing jumps  [t_first_picture.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/52970179208",
+ "t": "2026-12-31T13:27:47.339Z"
+}
