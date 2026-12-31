@@ -1,0 +1,26 @@
+{
+ "sha": "35af3545be433b424e4be863db9b62f2ec394e42",
+ "branch": "next",
+ "id": "53023511383-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 6,
+ "counts": [
+  "187/187",
+  "262/265",
+  "189/189",
+  "188/188",
+  "188/188",
+  "187/187"
+ ],
+ "failed": [
+  "emoji style: every set carries the emoji the game uses (run tools/emoji_fonts.py after adding one)",
+  "phone sizes: no new rule for narrow phones in style.css (every screen shows the same on every phone)",
+  "real buttons: plain words only where we would rather not have a press"
+ ],
+ "flaky": [
+  "⚠ challenge: two looks at once ask once, and a look that was busy during \"Niet nu\" does not ask again  [t_challenge.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/53023641018",
+ "t": "2026-12-31T19:28:59.978Z"
+}
