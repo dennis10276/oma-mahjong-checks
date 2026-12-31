@@ -1,0 +1,22 @@
+{
+ "sha": "6dd4da8a3f8b89d064a6a2b5125a3922bd74837b",
+ "branch": "release/check",
+ "id": "52982431729-1",
+ "ok": true,
+ "result": "success",
+ "parts": 6,
+ "counts": [
+  "186/186",
+  "186/186",
+  "187/187",
+  "187/187",
+  "187/187",
+  "262/262"
+ ],
+ "failed": [],
+ "flaky": [
+  "⚠ daily small: the days done tick in one by one, the medals run up, and only then the calendar folds  [t_daily_small.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/52982540519",
+ "t": "2026-12-31T14:44:46.647Z"
+}
