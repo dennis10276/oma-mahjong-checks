@@ -1,0 +1,48 @@
+# Runs in the PUBLIC checks repo, never in the game repo (there it lives as source/tools/checks/iphone.yml and is sent along
+# by iphone_tree.sh + send.sh as a branch iphone/<branch>): the finished test app on simulated iPhones, with pictures.
+# The push only starts the check itself, as GitHub's own robot (GITHUB_TOKEN). GitHub mails a failed run to whoever started
+# it, and a push here counts as the owner: he got a mail on 22 Dec 2026 because GitHub had no Mac free for 15 minutes, which
+# continue-on-error does not cover. A run of the robot mails nobody; whoever wants the result reads the run.
+name: iPhone check
+on:
+  push:
+    branches: ['iphone/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: iphone-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  start:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/iphone.yml/dispatches" -f ref="$GITHUB_REF_NAME" || echo "::warning::the check could not be started"
+  iphone:
+    if: github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:   # a small phone with a home button on an older iOS, and the newest with an island
+          - { name: small, phone: iPhone SE (3rd generation), ios: 18, mac: macos-15 }
+          - { name: tall, phone: iPhone 18 Pro, ios: 27, mac: xcode-27 }
+    runs-on: ${{ matrix.mac }}
+    continue-on-error: true
+    timeout-minutes: 40   # (the part with Safari alone takes ten)
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: bash iphone_check.sh '${{ matrix.name }}' '${{ matrix.phone }}' '${{ matrix.ios }}'
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: iphone-check-${{ matrix.name }}
+          path: iphone-check/
+          retention-days: 14
