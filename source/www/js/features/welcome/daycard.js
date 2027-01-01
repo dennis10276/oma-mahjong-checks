@@ -1,0 +1,1 @@
+"use strict";const DayCard={homeLine:()=>homeTomorrow()||homeTip(),homeDrawn:()=>renderDayLoop(),drawStreak:()=>drawStreakChip(),dayDone:()=>noteDayDone(),busy:()=>Welcome.pending||welcomeHolds(),waitMs:()=>WELCOME.waitMs};

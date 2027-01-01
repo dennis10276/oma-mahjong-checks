@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oma's Mahjong is verhuisd naar omasmahjong.nl</title>
+<meta name="description" content="Oma's Mahjong woont nu op omasmahjong.nl. Oma's Mahjong now lives at omasmahjong.nl.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://omasmahjong.nl/">
+<meta name="theme-color" content="#0b4d3c">
+<!-- The front page of the first address (release.py publishes this as index.html once RULES.move.on is set). It shows
+     nothing of its own: everybody goes on to play/, where the game has the one screen for this address (move.js: get the
+     app, or go to omasmahjong.nl) and takes a player's progress along. A home-screen icon made from the old download
+     page also gets sw-home.js, so that it opens the game without a connection too. -->
+<style>body { background: #0b4d3c; margin: 0; padding: 40vh 20px 0; text-align: center; font: 800 22px sans-serif } a { color: #fff }</style>
+<script>
+  (function () {
+    var app = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    var done = false, go = function () { if (!done) { done = true; location.replace('play/' + location.search + location.hash); } };
+    if (!app || !('serviceWorker' in navigator) || !/^http/.test(location.protocol)) return go();
+    setTimeout(go, 1500);
+    navigator.serviceWorker.register('sw-home.js').then(function () { return navigator.serviceWorker.ready; }).then(go, go);
+  })();
+</script>
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="img/icon180.png">
+</head>
+<body><noscript><a href="https://omasmahjong.nl/">omasmahjong.nl</a></noscript></body>
+</html>

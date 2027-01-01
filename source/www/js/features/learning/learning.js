@@ -1,0 +1,1 @@
+"use strict";const Learning={howToPlay:e=>showIntro(e),teach:(e,s)=>playLesson(e,{required:!0,after:s}),firstDue:()=>firstLessonDue(),failed:e=>introFailed.has(e),busy:()=>!!introRun,levelNow:()=>introRun?introRun.real:G,lost:e=>lessonLost(e)};

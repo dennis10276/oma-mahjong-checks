@@ -1,0 +1,1 @@
+"use strict";let patchFail=0;const patchRoot=async t=>{try{const a=await dbSend("",t,"PATCH");return patchFail=a.ok?0:a.status,a.ok}catch(t){return patchFail=0,!1}};
