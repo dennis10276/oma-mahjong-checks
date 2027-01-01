@@ -1,0 +1,24 @@
+{
+ "sha": "1cdb9315416f889a9410581235798b36a3e51e04",
+ "branch": "next",
+ "id": "53177156284-1",
+ "ok": false,
+ "result": "failure",
+ "parts": 6,
+ "counts": [
+  "195/196",
+  "197/197",
+  "197/197",
+  "271/271",
+  "197/197",
+  "197/197"
+ ],
+ "failed": [
+  "rival C: alone, a shadow row of last week; the record flag; no rank badge; with family the badge and no shadow"
+ ],
+ "flaky": [
+  "⚠ week winner: the app stays open and the internet comes back; a reload before the pop-up closes gives nothing twice  [t_week_winner.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/53177336140",
+ "t": "2027-01-01T18:14:06.997Z"
+}
