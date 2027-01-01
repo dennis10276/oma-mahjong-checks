@@ -1,0 +1,22 @@
+{
+ "sha": "3b1f3f37e8dc7f1c84a347384c77b9e9be4204ca",
+ "branch": "next",
+ "id": "53187842968-1",
+ "ok": true,
+ "result": "success",
+ "parts": 6,
+ "counts": [
+  "196/196",
+  "197/197",
+  "197/197",
+  "271/271",
+  "197/197",
+  "197/197"
+ ],
+ "failed": [],
+ "flaky": [
+  "⚠ family grow: the week goal \"Samen\" shows nowhere; the last week that had it still gives its chest, once, and no week after  [t_family_grow.js]"
+ ],
+ "run": "https://github.com/dennis10276/oma-mahjong-checks/actions/runs/53187934469",
+ "t": "2027-01-01T19:42:29.399Z"
+}
